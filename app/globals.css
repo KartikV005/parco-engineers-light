@@ -1,0 +1,91 @@
+/* =========================================================
+   PARCO ENGINEERING — GLOBAL STYLESHEET ENTRY
+   -----------------------------------------------------------------
+   Tailwind is loaded as theme + utilities WITHOUT Preflight.
+   The migrated stylesheet ships the reset the design was authored
+   against (see styles/base.css); layering Preflight on top of it
+   would change element defaults the original never had — notably
+   `::placeholder` colour and heading font-size/weight — so it is
+   deliberately omitted. Utilities and the theme are unaffected.
+
+   Layer order below is what makes the cascade behave:
+     theme      → design tokens
+     base       → the original reset + base element styles
+     components → the original component CSS, in its original order
+     utilities  → Tailwind utilities, which win over the above
+   ========================================================= */
+
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "../styles/base.css" layer(components);
+@import "../styles/header.css" layer(components);
+@import "../styles/home.css" layer(components);
+@import "../styles/footer.css" layer(components);
+@import "../styles/responsive-core.css" layer(components);
+@import "../styles/page-about.css" layer(components);
+@import "../styles/page-services.css" layer(components);
+@import "../styles/pages-misc.css" layer(components);
+
+/* =========================================================
+   TAILWIND THEME — mapped 1:1 to the original CSS custom
+   properties so utility classes resolve to the exact same
+   palette, type scale and breakpoints as the handwritten CSS.
+   ========================================================= */
+@theme {
+   --color-accent: #e87938;
+   --color-accent-hover: #d46625;
+   --color-accent-deep: #b85116;
+   --color-accent-soft: #f3a678;
+   --color-accent-pale: #fdf1e9;
+
+   --color-navy-dark: #07275b;
+   --color-navy-mid: #0d3473;
+   --color-navy-light: #144896;
+
+   --color-heading-dark: #07275b;
+   --color-body-gray: #334e73;
+   --color-muted-blue: #b8cce6;
+   --color-offwhite: #f2f6fc;
+
+   --color-bg-page: #ffffff;
+   --color-bg-warm: #f2f6fc;
+   --color-bg-card: #ffffff;
+   --color-bg-steel: #e3ecf9;
+   --color-bg-steel-soft: #ebf2fc;
+   --color-border: #c9daee;
+   --color-border-strong: #b4cbe8;
+
+   --font-display: var(--font-alumni-sans), "Alumni Sans", sans-serif;
+   --font-body: var(--font-inter-tight), "Inter Tight", sans-serif;
+
+   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+   /* Original breakpoints are max-width based; these mirror the
+     same pixel boundaries for Tailwind's min-width utilities. */
+   --breakpoint-sm: 641px;
+   --breakpoint-md: 901px;
+   --breakpoint-lg: 1081px;
+   --breakpoint-xl: 1281px;
+}
+
+/* =========================================================
+   FONT WIRING — next/font self-hosts Alumni Sans and Inter
+   Tight; these aliases keep the original token names so every
+   `var(--font-display)` / `var(--font-body)` reference in the
+   migrated CSS resolves to the optimized families.
+   ========================================================= */
+:root {
+   --font-display: var(--font-alumni-sans), "Alumni Sans", sans-serif;
+   --font-body: var(--font-inter-tight), "Inter Tight", sans-serif;
+}
+
+/* =========================================================
+   404 PAGE BODY BACKGROUND
+   Keep light corporate backdrop on 404 route as well.
+   ========================================================= */
+body:has(.error-404-page) {
+   background-color: var(--color-bg-card);
+}

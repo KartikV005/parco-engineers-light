@@ -1,0 +1,223 @@
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 1280px) {
+  :root {
+    --container-pad: 40px;
+  }
+}
+
+@media (max-width: 1080px) {
+
+  .services-grid,
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cert-docs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero-media-frame {
+    min-height: 380px;
+    margin-left: 0;
+  }
+
+  .hero-media-caption {
+    left: 28px;
+    bottom: 28px;
+  }
+
+  .who-container,
+  .achievements-grid,
+  .testimonials-grid,
+  .projects-header-row {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .who-top-backdrop {
+    height: 270px;
+  }
+
+  .who-left {
+    gap: 48px;
+  }
+
+  .who-left-top,
+  .who-left-bottom,
+  .projects-header-right {
+    max-width: 100%;
+    justify-self: start;
+  }
+
+  .project-card-content {
+    grid-template-columns: 1fr;
+  }
+
+  .project-media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    min-height: 240px;
+    max-height: 360px;
+  }
+
+  .footer-cta-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-brand-col,
+  .footer-follow-block {
+    grid-column: auto;
+    grid-row: auto;
+    align-self: start;
+  }
+
+  .partner-slide {
+    flex: 0 0 33.3333%;
+  }
+}
+
+@media (max-width: 1140px) {
+
+  .main-nav,
+  .header-actions .btn-header {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 900px) {
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --container-pad: 20px;
+    --header-height: 76px;
+  }
+
+  .brand-logo img {
+    height: 34px;
+  }
+
+  .hero-features,
+  .services-grid,
+  .team-grid,
+  .stats-grid-card,
+  .cert-docs-grid,
+  .footer-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-block {
+    border-right: none;
+    padding: 24px 24px;
+  }
+
+  .stat-block:nth-last-child(-n + 2) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .stat-block:last-child {
+    border-bottom: none;
+  }
+
+  .who-right,
+  .achievements-collage,
+  .testimonials-collage {
+    grid-template-columns: 1fr;
+  }
+
+  .who-photo-main,
+  .achieve-photo-main,
+  .testi-photo-main {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    height: 300px;
+  }
+
+  .who-stats-box,
+  .achieve-award-card {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: 0;
+  }
+
+  .testi-right-stack {
+    padding-top: 0;
+  }
+
+  .testi-rate-badge {
+    width: 100%;
+  }
+
+  .who-photo-overlap,
+  .achieve-photo-overlap,
+  .testi-photo-overlap {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+    margin-left: 0;
+    margin-top: 0;
+    padding: 0;
+  }
+
+  .who-right-stack,
+  .achieve-right-stack {
+    padding-top: 0;
+  }
+
+  .project-card {
+    position: relative;
+    top: auto;
+  }
+
+  .project-card-top,
+  .project-card-content {
+    padding: 22px 20px;
+  }
+
+  .project-media {
+    aspect-ratio: 16 / 10;
+    min-height: 200px;
+  }
+
+  .footer-cta-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .partner-slide {
+    flex: 0 0 50%;
+  }
+
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+  }
+}
+

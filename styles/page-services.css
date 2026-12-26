@@ -1,0 +1,564 @@
+/* =========================================================
+   SERVICES PAGE
+   ========================================================= */
+
+.dropdown-menu a.is-current {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.chamfer-bl-md {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 34px 100%, 0 calc(100% - 34px));
+}
+
+.chamfer-bl-frame {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 40px 100%, 0 calc(100% - 40px));
+}
+
+.chamfer-both-sm {
+  clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+}
+
+/* 1. Split Dark-to-Light Services Grid */
+.services-page-section {
+  background-color: var(--color-bg-page);
+}
+
+.services-top-band {
+  position: relative;
+  padding-top: 84px;
+  background-color: var(--color-bg-alt);
+}
+
+.services-bottom-cut {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 112px;
+  background-color: var(--color-bg-page);
+  z-index: 1;
+}
+
+.services-top-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.services-dark-header {
+  margin-bottom: 52px;
+}
+
+.section-subtitle-light {
+  color: var(--color-body-gray);
+}
+
+.section-subtitle-light strong {
+  color: var(--color-navy-dark);
+}
+
+.services-page-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.service-card-sq {
+  aspect-ratio: 1 / 1.04;
+}
+
+.services-row-light {
+  background-color: var(--color-bg-page);
+  padding: 28px 0 96px;
+}
+
+/* 2. Our Process (4-Column Ascending Staircase) */
+.process-section {
+  background-color: var(--color-bg-alt);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 96px 0;
+}
+
+.process-section .section-subtitle {
+  max-width: 760px;
+}
+
+.process-staircase {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: end;
+}
+
+.process-card {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-border);
+  color: var(--color-heading-dark);
+  min-height: 365px;
+  padding: 28px 28px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.35s var(--ease-smooth), background-color 0.35s ease;
+}
+
+.process-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background-color: #FFFFFF;
+  clip-path: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.process-card:hover {
+  transform: translateY(-6px);
+  background-color: var(--color-accent);
+}
+
+.process-step-1 {
+  margin-bottom: 0;
+}
+
+.process-step-2 {
+  margin-bottom: 28px;
+}
+
+.process-step-3 {
+  margin-bottom: 56px;
+}
+
+.process-step-4 {
+  margin-bottom: 84px;
+}
+
+.process-num {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-accent);
+  text-align: right;
+}
+
+.process-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.process-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.24px;
+  color: var(--color-navy-dark);
+}
+
+.process-desc {
+  font-size: 15px;
+  line-height: 1.48;
+  color: var(--color-body-gray);
+}
+
+/* =========================================================
+   SOLSUN DEEP NAVY FEATURE PANEL + WHY CHOOSE US
+   ========================================================= */
+.why-section {
+  background-color: var(--color-bg-page);
+  padding: 96px 0;
+}
+
+.solsun-section {
+  padding: 96px 0;
+  color: #FFFFFF;
+}
+
+.solsun-section .eyebrow-light {
+  color: #FFFFFF;
+}
+
+.solsun-section .section-heading {
+  color: #FFFFFF;
+}
+
+.solsun-section .body-copy {
+  color: rgba(242, 246, 252, 0.88);
+}
+
+.solsun-section .body-copy strong {
+  color: #FFFFFF;
+}
+
+.solsun-section .why-stats-card {
+  background-color: var(--color-navy-mid);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 3px solid var(--color-accent);
+  color: #FFFFFF;
+  box-shadow: 0 18px 40px rgba(7, 39, 91, 0.35);
+}
+
+.solsun-section .why-stat-num {
+  color: var(--color-accent);
+}
+
+.solsun-section .why-stat-num .stat-accent {
+  color: #FFFFFF;
+}
+
+.solsun-section .why-stat-label {
+  color: rgba(227, 236, 249, 0.88);
+}
+
+.solsun-section .why-photo-overlap {
+  background-color: var(--color-navy-dark);
+}
+
+.solsun-section .why-photo-tall {
+  position: relative;
+  box-shadow: 0 22px 48px rgba(7, 39, 91, 0.42);
+}
+
+.solsun-photo-zoom img {
+  transition: transform 0.8s var(--ease-smooth);
+}
+
+.solsun-photo-zoom:hover img {
+  transform: scale(1.05);
+}
+
+.solsun-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 39, 91, 0.08) 0%, rgba(7, 39, 91, 0.35) 60%, rgba(7, 39, 91, 0.88) 100%);
+  pointer-events: none;
+}
+
+.solsun-section .why-feature-card {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.solsun-section .why-feature-card::before {
+  background-color: var(--color-navy-mid);
+}
+
+.solsun-section .why-feature-card:hover {
+  background-color: var(--color-accent);
+}
+
+.solsun-section .why-feature-icon {
+  background-color: rgba(232, 121, 56, 0.18);
+  border-color: rgba(232, 121, 56, 0.4);
+  color: var(--color-accent);
+}
+
+.solsun-section .why-feature-title {
+  color: #FFFFFF;
+}
+
+.solsun-section .why-feature-text {
+  color: rgba(227, 236, 249, 0.88);
+}
+
+.solsun-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.solsun-brand-banner {
+  position: relative;
+  isolation: isolate;
+  background-color: rgba(232, 121, 56, 0.65);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  filter: drop-shadow(0 16px 34px rgba(0, 0, 0, 0.24));
+}
+
+.solsun-brand-banner::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  background-color: #FFFFFF;
+  clip-path: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.solsun-brand-logo-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.solsun-brand-logo {
+  height: 76px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+}
+
+.solsun-brand-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 20px;
+  border-left: 2px solid var(--color-border);
+}
+
+.solsun-brand-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.solsun-brand-sub {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-navy-dark);
+}
+
+@media (max-width: 640px) {
+  .solsun-brand-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 20px;
+  }
+
+  .solsun-brand-meta {
+    padding-left: 0;
+    padding-top: 12px;
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+    width: 100%;
+  }
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.why-collage {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.why-left-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 24px;
+}
+
+.why-stats-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+  box-shadow: 0 8px 24px rgba(7, 39, 91, 0.08);
+  color: var(--color-heading-dark);
+  padding: 36px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 26px;
+}
+
+.why-stat-num {
+  font-family: var(--font-display);
+  font-size: 58px;
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.4px;
+  color: var(--color-navy-dark);
+}
+
+.why-stat-num .stat-accent {
+  color: var(--color-accent);
+}
+
+.why-stat-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-body-gray);
+  margin-top: 4px;
+}
+
+.why-photo-overlap {
+  width: 148%;
+  background-color: var(--color-bg-page);
+  padding: 12px 12px 0 0;
+  position: relative;
+  z-index: 3;
+}
+
+.why-photo-overlap-inner {
+  height: 228px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.why-photo-overlap-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.why-photo-tall {
+  height: 448px;
+  overflow: hidden;
+  background-color: var(--color-bg-card);
+}
+
+.why-photo-tall img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.why-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.why-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.why-feature-card {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-border);
+  padding: 28px 24px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.3s var(--ease-smooth), background-color 0.3s ease;
+}
+
+.why-feature-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background-color: #FFFFFF;
+  clip-path: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.why-feature-card:hover {
+  transform: translateY(-4px);
+  background-color: var(--color-accent);
+}
+
+.why-feature-icon {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-accent-pale);
+  color: var(--color-accent);
+  border: 1px solid rgba(232, 117, 50, 0.22);
+}
+
+.why-feature-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.why-feature-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.2px;
+  color: var(--color-navy-dark);
+}
+
+.why-feature-text {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--color-body-gray);
+}
+
+.services-testimonials {
+  padding-bottom: 112px;
+}
+
+/* Services Page Responsive Rules */
+@media (max-width: 1080px) {
+
+  .services-page-grid,
+  .process-staircase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process-step-1,
+  .process-step-2,
+  .process-step-3,
+  .process-step-4 {
+    margin-bottom: 0;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-bottom-cut {
+    display: none;
+  }
+
+  .services-top-band {
+    padding-bottom: 28px;
+  }
+
+  .services-page-grid,
+  .process-staircase,
+  .why-features-grid,
+  .why-collage {
+    grid-template-columns: 1fr;
+  }
+
+  .why-left-stack {
+    padding-top: 0;
+  }
+
+  .why-photo-overlap {
+    width: 100%;
+    padding: 0;
+  }
+
+  .why-photo-tall {
+    height: 300px;
+  }
+
+  .process-card {
+    min-height: 260px;
+  }
+}
+

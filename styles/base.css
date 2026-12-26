@@ -1,0 +1,488 @@
+/* =========================================================
+   STEELFORGE — EXACT HOMEPAGE DESIGN STYLESHEET
+   Fonts: Alumni Sans (Display) / Inter Tight (Body & UI)
+   ========================================================= */
+
+:root {
+  /* PARCO Logo Blue & Copper-Orange Palette (Zero Grey) */
+  --color-accent: #E87938;
+  --color-accent-hover: #D46625;
+  --color-accent-deep: #B85116;
+  --color-accent-soft: #F3A678;
+  --color-accent-pale: #FDF1E9;
+
+  --color-navy-dark: #07275B;
+  --color-navy-mid: #0D3473;
+  --color-navy-light: #144896;
+
+  --color-heading-dark: #07275B;
+  --color-body-gray: #334E73;
+  --color-muted-blue: #54749E;
+  --color-offwhite: #F2F6FC;
+
+  --color-bg-page: #FFFFFF;
+  --color-bg-warm: #F2F6FC;
+  --color-bg-card: #FFFFFF;
+  --color-bg-alt: #EBF2FC;
+  --color-bg-steel: #E3ECF9;
+  --color-border: #C9DAEE;
+  --color-border-strong: #B4CBE8;
+
+  /* Typography */
+  --font-display: "Alumni Sans", sans-serif;
+  --font-body: "Inter Tight", sans-serif;
+
+  /* Layout */
+  --container-width: 1280px;
+  --container-pad: 80px;
+  --header-height: 96px;
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-btn: all 0.35s var(--ease-smooth);
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-body-gray);
+  background-color: var(--color-bg-page);
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+dl,
+dd,
+dt,
+blockquote,
+figure {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container-width) + (var(--container-pad) * 2));
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* =========================================================
+   LIGHT & DARK ENGINEERING DOT-GRID / BLUEPRINT OVERLAYS
+   ========================================================= */
+.dot-grid-bg {
+  position: relative;
+  background-color: var(--color-bg-warm);
+}
+
+.dot-grid-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(7, 39, 91, 0.11) 1.1px, transparent 1.1px),
+    linear-gradient(to right, rgba(7, 39, 91, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 39, 91, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dot-grid-bg>* {
+  position: relative;
+  z-index: 1;
+}
+
+.navy-grid-bg {
+  position: relative;
+  background-color: var(--color-navy-dark);
+}
+
+.navy-grid-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(180, 203, 232, 0.16) 1.1px, transparent 1.1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.navy-grid-bg>* {
+  position: relative;
+  z-index: 1;
+}
+
+.charcoal-grid-bg {
+  position: relative;
+  background-color: var(--color-navy-mid);
+}
+
+.charcoal-grid-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(180, 203, 232, 0.14) 1.1px, transparent 1.1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.charcoal-grid-bg>* {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   INDUSTRIAL CHAMFER CUT UTILITIES (clip-path)
+   ========================================================= */
+.chamfer-tl-sm {
+  clip-path: polygon(28px 0, 100% 0, 100% 100%, 0 100%, 0 28px);
+}
+
+.chamfer-br-sm {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+}
+
+.chamfer-tr-md {
+  clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%);
+}
+
+.chamfer-tl-md {
+  clip-path: polygon(34px 0, 100% 0, 100% 100%, 0 100%, 0 34px);
+}
+
+.chamfer-tl-lg {
+  clip-path: polygon(46px 0, 100% 0, 100% 100%, 0 100%, 0 46px);
+}
+
+.chamfer-br-md {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), calc(100% - 36px) 100%, 0 100%);
+}
+
+.chamfer-br-lg-frame {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 42px), calc(100% - 42px) 100%, 0 100%);
+}
+
+.chamfer-both-lg {
+  clip-path: polygon(28px 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%, 0 28px);
+}
+
+.chamfer-both-xs {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* =========================================================
+   TYPOGRAPHY & SECTION HELPERS
+   ========================================================= */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--color-heading-dark);
+  margin-bottom: 14px;
+}
+
+.eyebrow-light {
+  color: var(--color-navy-dark);
+}
+
+.eyebrow-on-dark {
+  color: #FFFFFF;
+}
+
+.eyebrow-line {
+  display: inline-block;
+  width: 48px;
+  height: 2px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.eyebrow-center {
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eyebrow-center .eyebrow-line {
+  width: 46px;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 5vw, 72px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.48px;
+  color: var(--color-heading-dark);
+}
+
+.section-heading-light {
+  color: var(--color-navy-dark);
+}
+
+.section-heading-on-dark {
+  color: #FFFFFF;
+}
+
+.heading-accent {
+  color: var(--color-accent);
+}
+
+.section-subtitle {
+  max-width: 680px;
+  margin-inline: auto;
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-body-gray);
+}
+
+.section-subtitle strong,
+.body-copy strong {
+  color: var(--color-heading-dark);
+  font-weight: 600;
+}
+
+.body-copy {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-body-gray);
+}
+
+.section-header-center {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 12px 24px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0;
+  transition: var(--transition-btn);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary-navy {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-navy-dark);
+  color: var(--color-navy-dark);
+  border: none;
+  font-weight: 600;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+.btn-secondary-navy::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  background-color: #FFFFFF;
+  clip-path: inherit;
+  z-index: -1;
+  pointer-events: none;
+  transition: background-color 0.3s ease;
+}
+
+.btn-secondary-navy:hover {
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.btn-secondary-navy:hover::before {
+  background-color: var(--color-navy-dark);
+}
+
+/* Reusable true chamfered card border shell (prevents clip-path from slicing CSS borders) */
+.chamfer-card {
+  position: relative;
+  isolation: isolate;
+  border: none !important;
+  background-color: var(--color-border);
+  transition: background-color 0.3s ease, transform 0.35s var(--ease-smooth);
+}
+
+.chamfer-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background-color: var(--chamfer-bg, #FFFFFF);
+  clip-path: inherit;
+  z-index: -1;
+  pointer-events: none;
+  transition: background-color 0.3s ease;
+}
+
+.chamfer-card:hover {
+  background-color: rgba(232, 117, 50, 0.55);
+}
+
+.btn-header {
+  min-width: 160px;
+}
+
+.btn-body {
+  min-width: 170px;
+}
+
+.btn-footer {
+  min-width: 180px;
+}
+
+/* Footer Outlined Chamfer Button (crisp SVG border) */
+.btn-outline-chamfer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 12px 24px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--color-navy-dark);
+  background: transparent;
+  transition: var(--transition-btn);
+}
+
+.btn-outline-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.btn-outline-svg polygon {
+  fill: transparent;
+  stroke: var(--color-navy-dark);
+  stroke-width: 1.5;
+  transition: fill 0.35s ease, stroke 0.35s ease;
+}
+
+.btn-outline-chamfer span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-outline-chamfer:hover {
+  color: #FFFFFF;
+}
+
+.btn-outline-chamfer:hover .btn-outline-svg polygon {
+  fill: var(--color-navy-dark);
+}
+
+:where(a:any-link, button, input, select, textarea):focus-visible {
+  outline: 2.5px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-up,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero-slide,
+  .solsun-photo-zoom img,
+  .video-play-btn {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
