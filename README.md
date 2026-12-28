@@ -1,127 +1,155 @@
-# Parco Engineering — Next.js + Tailwind CSS
+# PARCO Engineers (Mumbai) Pvt. Ltd. — Next.js Website
 
-Migration of the original static HTML/CSS/JS site (one directory up) to Next.js
-(App Router) with Tailwind CSS. The goal was a technology migration, not a
-redesign: layout, typography, colour, spacing, imagery, animation and behaviour
-are reproduced as-is.
+Corporate website for **PARCO Engineers (Mumbai) Pvt. Ltd.** ([parcoengineers.com](https://parcoengineers.com/)), built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4** combined with modular corporate CSS stylesheets in a light navy-and-copper engineering theme.
 
-## Running
+---
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js `^16.5.3` (App Router, Turbopack) |
+| UI Library | React `^19.3.1` / React DOM `^19.3.1` |
+| Language | TypeScript `^7.1.2` (`strict` mode, `@/*` path alias) |
+| Styling | Tailwind CSS `^4.3.5` (`@tailwindcss/postcss`, `@theme` tokens without Preflight) + ordered CSS modules under `styles/` |
+| Typography | Google Fonts self-hosted via `next/font/google`: **Alumni Sans** (display) & **Inter Tight** (body) |
+| SEO | Route-level Next.js Metadata API, Open Graph, `Organization` & `ItemList` JSON-LD, `app/sitemap.ts`, `app/robots.ts` |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** 20+ (recommended LTS)
+- **npm** (or compatible package manager)
+
+### Installation & Development
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
-npm run build   # production build (all 10 routes prerender as static)
-npm start
+npm run dev
 ```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser to inspect the site in development mode.
+
+### Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts the Next.js development server (`next dev`) |
+| `npm run build` | Creates the production build (`next build`) |
+| `npm start` | Serves the production build (`next start`) |
+| `npm run lint` | Runs `eslint` (requires ESLint configured in environment) |
+| `npx tsc --noEmit` | Runs strict TypeScript type-checking |
+
+---
+
+## Project Structure
+
+```text
+parco-nextjs-light/
+├── app/                        # Next.js App Router pages, metadata, and API route
+│   ├── about-us/page.tsx
+│   ├── api/enquiry/route.ts    # POST /api/enquiry validation & submission handler
+│   ├── capabilities/page.tsx
+│   ├── careers/page.tsx
+│   ├── contact-us/page.tsx
+│   ├── error-404/page.tsx
+│   ├── industries-we-serve/page.tsx
+│   ├── products/page.tsx
+│   ├── projects/page.tsx
+│   ├── services/page.tsx
+│   ├── team/page.tsx
+│   ├── globals.css             # Tailwind CSS v4 @theme tokens & CSS cascade layers
+│   ├── layout.tsx              # Root layout, self-hosted fonts, Organization JSON-LD
+│   ├── not-found.tsx
+│   ├── page.tsx                # Homepage & ItemList product schema
+│   ├── robots.ts               # /robots.txt generator
+│   └── sitemap.ts              # /sitemap.xml generator
+├── components/
+│   ├── common/                 # Counter, Reveal (scroll animations), VideoModal
+│   ├── footer/                 # Footer, BackToTop
+│   ├── header/                 # Header (sticky desktop nav & dropdowns), MobileDrawer
+│   ├── sections/               # Shared & page-specific section components
+│   │   ├── about/
+│   │   ├── careers/
+│   │   ├── contact/
+│   │   ├── home/
+│   │   ├── industries/
+│   │   ├── services/
+│   │   └── team/
+│   └── ui/                     # Img wrapper, Eyebrow, inline SVG icon & brand logo components
+├── hooks/
+│   └── useInView.ts            # One-shot IntersectionObserver hook for reveals & counters
+├── lib/
+│   ├── content.ts              # Structured PARCO copy, products, projects, industries, team & metadata
+│   ├── image-manifest.ts       # Intrinsic width/height map for all local image assets
+│   ├── image-sizes.ts          # Responsive sizes presets for Next/Image
+│   └── navigation.ts           # Route constants, navigation dropdowns & active-link matching
+├── public/
+│   └── assets/                 # PARCO facility photos, product imagery, ISO certificates, logos & icons
+├── styles/                     # Ordered stylesheets (base, header, home, footer, page layouts, responsive)
+├── types/
+│   └── index.ts                # Shared TypeScript interfaces
+├── next.config.ts
+├── postcss.config.mjs
+└── tsconfig.json
+```
+
+---
 
 ## Routes
 
-| Original file              | Route                   |
-| -------------------------- | ----------------------- |
-| `index.html`               | `/`                     |
-| `about-us.html`            | `/about-us`             |
-| `services.html`            | `/services`             |
-| `projects.html`            | `/projects`             |
-| `industries-we-serve.html` | `/industries-we-serve`  |
-| `team.html`                | `/team`                 |
-| `careers.html`             | `/careers`              |
-| `contact-us.html`          | `/contact-us`           |
-| `error-404.html`           | `/error-404` + `not-found` |
+| Route | Description |
+| --- | --- |
+| `/` | Homepage (Hero, About PARCO, Client Partners, Products, SolSun Solar, Capabilities, ISO Quality, Projects, Leadership, Testimonials, Contact & FAQ) |
+| `/about-us` | Company overview, heritage since 1999, stats, and facility story |
+| `/products` | Full PARCO galvanized steel & SolSun product catalog |
+| `/industries-we-serve` | Industry sectors served (Infrastructure, Power, Solar, Railways & Metro, Manufacturing, Construction, Ports, Utilities) |
+| `/projects` | Featured infrastructure project showcase (NMIA, Mumbai Metro, BMCT/JNPT, Ghatampur Power Plant, Suraksha Smart City) |
+| `/capabilities` | Hot-dip galvanizing, fabrication, manufacturing capacity & process steps |
+| `/services` | Industrial services overview |
+| `/team` | Leadership spotlight & core team directory |
+| `/careers` | Careers overview and open positions |
+| `/contact-us` | Mumbai Head Office, Kalamboli Plant & Stockyard details, interactive enquiry form, and FAQs |
+| `/error-404` | Previewable 404 page (mirrors `app/not-found.tsx`) |
+| `/api/enquiry` | `POST` endpoint validating and handling contact enquiries |
+| `/sitemap.xml`, `/robots.txt` | Generated SEO sitemap and crawler directives |
 
-## Layout
+---
 
-```
-app/                    one directory per route + root layout and globals.css
-components/
-  common/               Reveal, Counter, VideoModal provider + play button
-  header/               Header, MobileDrawer
-  footer/               Footer, BackToTop
-  sections/             sections shared by 2+ pages
-  sections/<page>/      sections belonging to a single page
-  ui/                   Img wrapper, Eyebrow, inline SVG icon set
-hooks/                  useInView (one-shot IntersectionObserver)
-lib/                    navigation, page content, image manifest, sizes
-styles/                 the original stylesheet, split into ordered modules
-public/assets/          original images and logos, unmodified
-types/                  shared content types
+## Styling & Design System
+
+Global styling is orchestrated in `app/globals.css` with explicit CSS cascade layering:
+
+```css
+@layer theme, base, components, utilities;
 ```
 
-## Styling approach
+- **Tailwind CSS v4** imports `tailwindcss/theme.css` and `tailwindcss/utilities.css` without Preflight so the custom reset in `styles/base.css` and chamfered `clip-path` layouts remain exact.
+- **Brand Color Tokens (`@theme` & `:root`)**:
+  - Primary Navy: `#07275B` (`--color-navy-dark`), `#0D3473` (`--color-navy-mid`), `#144896` (`--color-navy-light`)
+  - Accent Copper Orange: `#E87938` (`--color-accent`)
+  - Light Backgrounds: `#FFFFFF` (`--color-bg-page`), `#F2F6FC` (`--color-bg-warm`), `#E3ECF9` (`--color-bg-steel`)
+  - Borders & Text: `#C9DAEE` (`--color-border`), `#334E73` (`--color-body-gray`)
+- Responsive rules are consolidated in `styles/responsive-core.css` alongside page-specific modules (`page-about.css`, `page-services.css`, `pages-misc.css`).
 
-The original stylesheet is hand-written, token-driven and carries the entire
-design (clip-path chamfers, sticky stacking offsets driven by CSS custom
-properties, gradient scrims, keyframes). Rewriting it as utility classes would
-have traded design accuracy for nothing, so it was **split into ordered modules
-under `styles/` with its rules byte-identical and in their original cascade
-order**, and Tailwind sits alongside it:
+---
 
-- `app/globals.css` declares the layer order `theme, base, components, utilities`.
-- Tailwind's **theme and utilities** are imported; its **Preflight is not**. The
-  original stylesheet already ships the reset the design was authored against,
-  and Preflight would have changed element defaults the design never had
-  (notably `::placeholder` colour and heading `font-size`/`font-weight`).
-- `@theme` re-declares the site's palette, fonts and breakpoints, so Tailwind
-  utilities resolve to the exact same values — `text-accent` is `#eb8b0b`, and
-  `md:` is the original 901px boundary.
+## Image Handling & Configuration
 
-Only one CSS value changed: the dot-grid background URL, repointed from
-`../assets/images/Grid-02.png` to `/assets/images/Grid-02.png`.
+- `components/ui/Img.tsx` wraps `next/image` and resolves each local asset's intrinsic `[width, height]` from `lib/image-manifest.ts` to prevent cumulative layout shift (CLS).
+- When adding a new local image under `public/assets/`, register its dimensions in `lib/image-manifest.ts`.
+- `next.config.ts` sets `output: "export"` and `images: { unoptimized: true }` for portable image rendering. Note that `app/api/enquiry/route.ts` is a Next.js Route Handler used by `ContactForm` (`POST /api/enquiry`), which requires a Node.js/serverless Next.js runtime (`next start` or managed Next.js hosting) rather than pure static file hosting unless pointed to an external form endpoint.
 
-## Behaviour migrated from `js/main.js`
+---
 
-| Original function      | React equivalent                                      |
-| ---------------------- | ----------------------------------------------------- |
-| `initHeroSlideshow`    | `sections/HeroSlideshow`                               |
-| `initMobileDrawer`     | `header/MobileDrawer`                                  |
-| `initPartnerCarousel`  | `sections/PartnersCarousel`                            |
-| `initScrollReveals`    | `common/Reveal` + `hooks/useInView`                    |
-| `initCounters`         | `common/Counter`                                       |
-| `initProgressBars`     | `sections/ProgressBar`                                 |
-| `initAccordions`       | `sections/FaqAccordion`                                |
-| `initContactForm`      | `sections/ContactForm`                                 |
-| `initVideoModal`       | `common/VideoModal` (context provider + play button)   |
-| `initBackToTop`        | `footer/BackToTop`                                     |
+## Key Client & Interactive Components
 
-Client components are limited to those above; every page, section and card is a
-server component.
-
-## Images
-
-`components/ui/Img` wraps `next/image` and looks up each asset's real intrinsic
-dimensions from `lib/image-manifest.ts` (generated by reading the image files),
-so aspect ratios are reserved exactly. The existing CSS still does the sizing
-(`width: 100%`, `object-fit: cover`, …), so rendered geometry is unchanged;
-`next/image` only adds AVIF/WebP, responsive `srcset` and lazy loading.
-
-Hero and page-banner backdrops stay CSS `background-image`s, as in the original,
-because the Ken Burns scale transition and `cover` positioning depend on it.
-
-## Intentional differences from the original
-
-These are the only places the migrated output diverges, each for a stated reason:
-
-1. **Mobile drawer "Pages" submenu is one shared list.** Five of the eight
-   original pages listed 8 entries; three listed 6. The shared component uses
-   the 8-entry superset, so `/`, `/about-us` and `/services` gain *Careers* and
-   *Error 404* in the mobile drawer. No links were removed.
-2. **The pre-expanded submenu shows `−`, not `+`.** The original sub-pages
-   shipped `mobile-sub-menu is-open` while the toggle still read `+`; the
-   original toggle handler sets `−` when open, so the component follows the
-   handler.
-3. **`.error-404-body` is applied via `body:has(.error-404-page)`.** The App
-   Router renders one shared `<body>`; the `:has()` rule reproduces the navy
-   backdrop with no class toggling and no flash on first paint.
-4. **Partner logos are duplicated in the server HTML.** The original cloned them
-   with JavaScript on load for the seamless loop; the live DOM matched.
-5. **`<html>` carries two `next/font` variable classes**, required for
-   self-hosted Alumni Sans and Inter Tight.
-
-## Verification performed
-
-- `npm run build` — clean, all 10 routes prerendered as static.
-- `tsc --noEmit` — clean under `strict`.
-- Rendered-DOM diff of every page against its original HTML, comparing the
-  multiset of CSS class names and the full visible text. Only the five
-  differences listed above remain.
-- Crawl of all 9 routes: every internal link, in-page anchor and the 83 unique
-  image assets resolve with HTTP 200.
+- **`Header` & `MobileDrawer`**: Sticky scroll-aware navigation, desktop dropdowns (`Products`, `Capabilities`), and accessible mobile drawer.
+- **`HomeHero` / `HeroSlideshow`**: Animated hero presentation with subtle Ken Burns backdrop motion.
+- **`Reveal` & `Counter`**: Scroll-triggered reveal and number count-up animations backed by `hooks/useInView.ts` (respecting `prefers-reduced-motion`).
+- **`PartnersCarousel` & `Testimonials`**: Client partner marquee and review carousel.
+- **`ContactForm` & `FaqAccordion`**: Client-validated enquiry form posting to `/api/enquiry` and accessible FAQ accordions.
+- **`Footer` & `BackToTop`**: Corporate contact directory, full-color official social links (LinkedIn, Instagram, Facebook, YouTube), and smooth scroll-to-top button.
