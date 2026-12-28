@@ -131,14 +131,11 @@
 
 .site-footer .btn-outline-chamfer {
   color: #FFFFFF;
+  --btn-hover-bg: var(--color-accent);
 }
 
 .site-footer .btn-outline-svg polygon {
   stroke: var(--color-accent);
-}
-
-.site-footer .btn-outline-chamfer:hover .btn-outline-svg polygon {
-  fill: var(--color-accent);
 }
 
 .badge-new {
@@ -162,6 +159,9 @@
 }
 
 .footer-social-row a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -170,19 +170,38 @@
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   background-color: rgba(255, 255, 255, 0.1);
-  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.35s ease, transform 0.25s ease, box-shadow 0.35s ease;
+}
+
+.footer-social-row a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.18);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s ease-in-out;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .footer-social-row svg {
+  position: relative;
+  z-index: 1;
   width: 28px;
   height: 28px;
 }
 
-.footer-social-row a:hover {
-  background-color: rgba(255, 255, 255, 0.18);
+.footer-social-row a:hover,
+.footer-social-row a:focus-visible {
   border-color: var(--color-accent);
   box-shadow: 0 6px 16px rgba(7, 39, 91, 0.35);
   transform: translateY(-2px);
+}
+
+.footer-social-row a:hover::before,
+.footer-social-row a:focus-visible::before {
+  transform: scaleX(1);
 }
 
 .footer-bottom {
@@ -213,6 +232,8 @@
    ========================================================= */
 .back-to-top {
   position: fixed;
+  isolation: isolate;
+  overflow: hidden;
   right: 28px;
   bottom: 28px;
   width: 48px;
@@ -230,7 +251,20 @@
   opacity: 0;
   pointer-events: none;
   transform: translateY(14px);
-  transition: background-color 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease, box-shadow 0.35s ease;
+}
+
+.back-to-top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-accent-hover);
+  clip-path: inherit;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s ease-in-out;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .back-to-top.is-visible {
@@ -240,13 +274,21 @@
 }
 
 .back-to-top svg {
+  position: relative;
+  z-index: 1;
   width: 20px;
   height: 20px;
 }
 
-.back-to-top:hover {
-  background-color: var(--color-accent-hover);
+.back-to-top:hover,
+.back-to-top:focus-visible {
   transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(212, 102, 37, 0.35);
+}
+
+.back-to-top:hover::before,
+.back-to-top:focus-visible::before {
+  transform: scaleX(1);
 }
 
 /* =========================================================

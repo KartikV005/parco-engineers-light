@@ -636,6 +636,9 @@
 }
 
 .icon-btn-chamfer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   width: 44px;
   height: 44px;
   display: inline-flex;
@@ -644,20 +647,37 @@
   background-color: var(--color-accent);
   color: #FFFFFF;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
-  transition: background-color 0.3s ease, transform 0.3s ease;
+  transition: transform 0.3s ease;
+}
+
+.icon-btn-chamfer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-accent-hover);
+  clip-path: inherit;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s ease-in-out;
+  z-index: -1;
+  pointer-events: none;
 }
 
 .icon-btn-chamfer svg {
+  position: relative;
+  z-index: 1;
   width: 20px;
   height: 20px;
   transition: transform 0.3s ease;
 }
 
-.icon-btn-chamfer:hover {
-  background-color: var(--color-accent-hover);
+.icon-btn-chamfer:hover::before,
+.icon-btn-chamfer:focus-visible::before {
+  transform: scaleX(1);
 }
 
-.icon-btn-chamfer:hover svg {
+.icon-btn-chamfer:hover svg,
+.icon-btn-chamfer:focus-visible svg {
   transform: translate(2px, -2px);
 }
 
@@ -1105,6 +1125,9 @@
 }
 
 .social-chamfer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   width: 36px;
   height: 36px;
   background-color: var(--color-accent);
@@ -1113,17 +1136,37 @@
   align-items: center;
   justify-content: center;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
-  transition: background-color 0.25s ease, transform 0.25s ease;
+  transition: transform 0.25s ease;
+}
+
+.social-chamfer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-accent-hover);
+  clip-path: inherit;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s ease-in-out;
+  z-index: -1;
+  pointer-events: none;
 }
 
 .social-chamfer svg {
+  position: relative;
+  z-index: 1;
   width: 15px;
   height: 15px;
 }
 
-.social-chamfer:hover {
-  background-color: var(--color-accent-hover);
+.social-chamfer:hover,
+.social-chamfer:focus-visible {
   transform: translateY(-2px);
+}
+
+.social-chamfer:hover::before,
+.social-chamfer:focus-visible::before {
+  transform: scaleX(1);
 }
 
 .team-card:hover .team-card-img {
@@ -1236,6 +1279,8 @@
 
 .video-play-btn {
   position: absolute;
+  isolation: isolate;
+  overflow: hidden;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -1250,18 +1295,38 @@
   justify-content: center;
   box-shadow: 0 0 0 0 rgba(244, 89, 6, 0.6);
   animation: pulseRing 2.2s infinite;
-  transition: background-color 0.3s ease, transform 0.3s ease;
+  transition: transform 0.3s ease;
+}
+
+.video-play-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--color-accent-hover);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s ease-in-out;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .video-play-btn svg {
+  position: relative;
+  z-index: 1;
   width: 24px;
   height: 24px;
   margin-left: 2px;
 }
 
-.video-play-btn:hover {
-  background-color: var(--color-accent-hover);
+.video-play-btn:hover,
+.video-play-btn:focus-visible {
   transform: translate(-50%, -50%) scale(1.08);
+}
+
+.video-play-btn:hover::before,
+.video-play-btn:focus-visible::before {
+  transform: scaleX(1);
 }
 
 @keyframes pulseRing {

@@ -45,7 +45,7 @@ export function Footer({
           </h2>
           <div className="footer-cta-buttons">
             <Link href={ROUTES.contact} className="btn btn-primary btn-footer">
-              Enquire Now
+              Request a Quote
               <ArrowRightIcon width={16} height={16} aria-hidden="true" />
             </Link>
             <Link href={learnMoreHref} className="btn-outline-chamfer btn-footer">

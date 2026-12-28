@@ -316,6 +316,9 @@ button {
    BUTTONS
    ========================================================= */
 .btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -330,29 +333,53 @@ button {
   text-transform: uppercase;
   border: none;
   border-radius: 0;
-  transition: var(--transition-btn);
+  transition: color 0.4s ease-in-out, transform 0.35s var(--ease-smooth), box-shadow 0.35s ease-in-out;
   white-space: nowrap;
+}
+
+.btn>* {
+  position: relative;
+  z-index: 1;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--btn-hover-bg, var(--color-accent-hover));
+  clip-path: inherit;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s ease-in-out;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.btn:not(:disabled):hover::after,
+.btn:not(:disabled):focus-visible::after {
+  transform: scaleX(1);
 }
 
 .btn-primary {
   background-color: var(--color-accent);
   color: #FFFFFF;
   font-weight: 600;
+  --btn-hover-bg: var(--color-accent-hover);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
 }
 
-.btn-primary:hover {
-  background-color: var(--color-accent-hover);
+.btn-primary:not(:disabled):hover,
+.btn-primary:not(:disabled):focus-visible {
+  color: #FFFFFF;
   transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(7, 39, 91, 0.16);
 }
 
 .btn-secondary-navy {
-  position: relative;
-  isolation: isolate;
   background-color: var(--color-navy-dark);
   color: var(--color-navy-dark);
-  border: none;
   font-weight: 600;
+  --btn-hover-bg: var(--color-navy-dark);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
 }
 
@@ -362,18 +389,20 @@ button {
   inset: 1.5px;
   background-color: #FFFFFF;
   clip-path: inherit;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
-  transition: background-color 0.3s ease;
 }
 
-.btn-secondary-navy:hover {
+.btn-secondary-navy:not(:disabled):hover,
+.btn-secondary-navy:not(:disabled):focus-visible {
   color: #FFFFFF;
   transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(7, 39, 91, 0.18);
 }
 
-.btn-secondary-navy:hover::before {
-  background-color: var(--color-navy-dark);
+.site-header .btn-header,
+.mobile-drawer-cta {
+  --btn-hover-bg: #102D59;
 }
 
 /* Reusable true chamfered card border shell (prevents clip-path from slicing CSS borders) */
@@ -415,6 +444,8 @@ button {
 /* Footer Outlined Chamfer Button (crisp SVG border) */
 .btn-outline-chamfer {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -428,7 +459,21 @@ button {
   text-transform: uppercase;
   color: var(--color-navy-dark);
   background: transparent;
-  transition: var(--transition-btn);
+  --btn-hover-bg: var(--color-navy-dark);
+  transition: color 0.4s ease-in-out, transform 0.35s var(--ease-smooth), box-shadow 0.35s ease-in-out;
+}
+
+.btn-outline-chamfer::before {
+  content: "";
+  position: absolute;
+  inset: 0.75px;
+  background-color: var(--btn-hover-bg, var(--color-navy-dark));
+  clip-path: polygon(5.56% 0, 100% 0, 100% calc(100% - 21.74%), calc(100% - 5.56%) 100%, 0 100%, 0 21.74%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s ease-in-out;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .btn-outline-svg {
@@ -437,26 +482,31 @@ button {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  z-index: 1;
 }
 
 .btn-outline-svg polygon {
   fill: transparent;
   stroke: var(--color-navy-dark);
   stroke-width: 1.5;
-  transition: fill 0.35s ease, stroke 0.35s ease;
+  transition: stroke 0.35s ease;
 }
 
 .btn-outline-chamfer span {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
-.btn-outline-chamfer:hover {
+.btn-outline-chamfer:hover,
+.btn-outline-chamfer:focus-visible {
   color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(7, 39, 91, 0.22);
 }
 
-.btn-outline-chamfer:hover .btn-outline-svg polygon {
-  fill: var(--color-navy-dark);
+.btn-outline-chamfer:hover::before,
+.btn-outline-chamfer:focus-visible::before {
+  transform: scaleX(1);
 }
 
 :where(a:any-link, button, input, select, textarea):focus-visible {
@@ -484,5 +534,16 @@ button {
     animation: none !important;
     transition: none !important;
     transform: none !important;
+  }
+
+  .btn::after,
+  .btn-outline-chamfer::before,
+  .icon-btn-chamfer::before,
+  .social-chamfer::before,
+  .video-play-btn::before,
+  .back-to-top::before,
+  .mobile-menu-toggle::before,
+  .footer-social-row a::before {
+    transition-duration: 0.01ms !important;
   }
 }
