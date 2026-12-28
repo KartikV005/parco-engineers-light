@@ -8,6 +8,7 @@ import { Header } from "@/components/header/Header";
 import { Achievements } from "@/components/sections/Achievements";
 import { CapabilitiesSection } from "@/components/sections/home/CapabilitiesSection";
 import { ContactSection } from "@/components/sections/home/ContactSection";
+import { HeroFeatureBanner } from "@/components/sections/home/HeroFeatureBanner";
 import { HomeHero } from "@/components/sections/home/HomeHero";
 import { IndustriesSection } from "@/components/sections/home/IndustriesSection";
 import { LatestBlog } from "@/components/sections/home/LatestBlog";
@@ -64,6 +65,7 @@ export default function HomePage() {
 
       <main>
         <HomeHero />
+        <HeroFeatureBanner />
         <WhoWeAre />
         <PartnersCarousel />
 

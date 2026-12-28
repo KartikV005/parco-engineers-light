@@ -347,6 +347,7 @@ button {
   position: absolute;
   inset: 0;
   background-color: var(--btn-hover-bg, var(--color-accent-hover));
+  border-radius: inherit;
   clip-path: inherit;
   transform: scaleX(0);
   transform-origin: left center;
@@ -388,6 +389,7 @@ button {
   position: absolute;
   inset: 1.5px;
   background-color: #FFFFFF;
+  border-radius: inherit;
   clip-path: inherit;
   z-index: -2;
   pointer-events: none;

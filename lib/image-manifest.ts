@@ -89,6 +89,7 @@ export const imageDimensions: Record<string, readonly [number, number]> = {
   "/assets/parco/client-reliance.png": [201, 81],
   "/assets/parco/client-tata-power.png": [201, 81],
   "/assets/parco/galvanization-process.jpg": [2560, 1707],
+  "/assets/parco/hero-engineered-steel-bg.jpg": [1344, 756],
   "/assets/parco/infra-overview.webp": [627, 419],
   "/assets/parco/iso1.jpg": [916, 494],
   "/assets/parco/iso2.jpg": [908, 490],

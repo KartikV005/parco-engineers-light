@@ -93,7 +93,7 @@ export function Header() {
           </nav>
 
           <div className="header-actions">
-            <Link href={ROUTES.contact} className="btn btn-primary btn-header main-btn">
+            <Link href={ROUTES.contact} className="btn btn-primary btn-header">
               Request a Quote
             </Link>
             <button

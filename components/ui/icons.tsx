@@ -313,6 +313,45 @@ export function ShieldCheckIcon(props: IconProps) {
   );
 }
 
+export function GlobeOutlineIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <circle cx="12" cy="12" r="9.5" />
+      <ellipse cx="12" cy="12" rx="4.5" ry="9.5" />
+      <path d="M2.8 9.2h18.4" />
+      <path d="M2.8 14.8h18.4" />
+      <path d="M12 2.5v19" />
+    </svg>
+  );
+}
+
+export function IBeamIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M3 7.5L13 3l8 2.8-10 4.5L3 7.5z" />
+      <path d="M3 7.5v2.3l3.2 1.1v5.6L3 15.1v2.4l8 3.2 10-4.5v-2.4l-3.2 1.4V9.6L21 8.2V5.8" />
+      <path d="M11 10.3v10.4" />
+      <path d="M14.2 11.7v5.6" />
+    </svg>
+  );
+}
+
 export function FactoryIcon(props: IconProps) {
   return (
     <svg
