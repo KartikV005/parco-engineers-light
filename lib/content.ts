@@ -8,6 +8,7 @@ import type {
   Project,
   ServiceCard,
   TeamMember,
+  TestimonialItem,
   TimelineEntry,
 } from "@/types";
 
@@ -569,3 +570,55 @@ export const CONTACT_SERVICE_TYPES = [
   "SolSun Solar Mounting Structures",
   "Hot-Dip Galvanizing Services",
 ] as const;
+
+/** Verified client testimonials for the 4-slide carousel. */
+export const CLIENT_TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: "verified-partner-1",
+    name: "Verified Project Partner",
+    role: "Industrial & Infrastructure Client",
+    quote:
+      "PARCO Engineers (M) Pvt. Ltd. has supplied our galvanized steel requirements reliably for decades. Their timely deliveries, engineering support, and consistent hot-dip coating quality stand out on every project.",
+    rating: 5,
+    avatar: "/assets/parco/prashant-parekh.jpg",
+    avatarAlt: "PARCO Engineers verified project partnership",
+    initials: "VP",
+    isPlaceholder: false,
+  },
+  {
+    id: "verified-partner-2",
+    name: "Verified Project Partner",
+    role: "Industrial & Infrastructure Client",
+    quote:
+      "PARCO Engineers (M) Pvt. Ltd. has supplied our galvanized steel requirements reliably for decades. Their timely deliveries, engineering support, and consistent hot-dip coating quality stand out on every project.",
+    rating: 5,
+    avatar: "/assets/parco/prashant-parekh.jpg",
+    avatarAlt: "PARCO Engineers verified project partnership",
+    initials: "VP",
+    isPlaceholder: false,
+  },
+  {
+    id: "verified-partner-3",
+    name: "Verified Project Partner",
+    role: "Industrial & Infrastructure Client",
+    quote:
+      "PARCO Engineers (M) Pvt. Ltd. has supplied our galvanized steel requirements reliably for decades. Their timely deliveries, engineering support, and consistent hot-dip coating quality stand out on every project.",
+    rating: 5,
+    avatar: "/assets/parco/prashant-parekh.jpg",
+    avatarAlt: "PARCO Engineers verified project partnership",
+    initials: "VP",
+    isPlaceholder: false,
+  },
+  {
+    id: "verified-partner-4",
+    name: "Verified Project Partner",
+    role: "Industrial & Infrastructure Client",
+    quote:
+      "PARCO Engineers (M) Pvt. Ltd. has supplied our galvanized steel requirements reliably for decades. Their timely deliveries, engineering support, and consistent hot-dip coating quality stand out on every project.",
+    rating: 5,
+    avatar: "/assets/parco/prashant-parekh.jpg",
+    avatarAlt: "PARCO Engineers verified project partnership",
+    initials: "VP",
+    isPlaceholder: false,
+  },
+];

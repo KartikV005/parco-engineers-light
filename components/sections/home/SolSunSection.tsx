@@ -33,70 +33,62 @@ const SOLSUN_FEATURES = [
   },
 ];
 
-/** Deep Navy flagship SolSun Solar Solutions section preserving the 3-piece collage + 2x2 grid. */
+/** Deep Navy flagship SolSun Solar Solutions showcase. */
 export function SolSunSection() {
   return (
     <section className="solsun-section navy-grid-bg" id="solsun">
       <div className="container why-grid">
-        <div className="solsun-left-col">
-          <Reveal variant="up" className="solsun-brand-banner chamfer-both-sm">
-            <div className="solsun-brand-logo-wrap">
-              <Img
-                src="/assets/parco/solsun-logo.png"
-                alt="SolSun by PARCO — Hot-Dip Galvanized Solar Mounting Structures"
-                className="solsun-brand-logo"
-                sizes="(max-width: 640px) 220px, 240px"
-              />
+        <Reveal variant="scale" className="why-collage solsun-collage">
+          <div className="why-left-stack">
+            <div className="solsun-brand-banner chamfer-both-sm">
+              <div className="solsun-brand-logo-wrap">
+                <Img
+                  src="/assets/parco/solsun-logo.png"
+                  alt="SolSun by PARCO — Hot-Dip Galvanized Solar Mounting Structures"
+                  className="solsun-brand-logo"
+                  sizes="(max-width: 640px) 220px, 260px"
+                />
+              </div>
             </div>
-            <div className="solsun-brand-meta">
-              <span className="solsun-brand-tag">Flagship Product Line</span>
-              <p className="solsun-brand-sub">
-                4-Angle Adjustable PV Mounting &bull; 86+ &micro;m Zinc Protection
-              </p>
-            </div>
-          </Reveal>
 
-          <Reveal variant="scale" className="why-collage">
-            <div className="why-left-stack">
-              <div className="why-stats-card chamfer-tl-md">
-                {SOLSUN_STATS.map((stat) => (
-                  <div className="why-stat-item" key={stat.label}>
-                    <div className="why-stat-num">
-                      <Counter target={stat.target} />
-                      {stat.suffix && (
-                        <span className="stat-accent">{stat.suffix}</span>
-                      )}
-                    </div>
-                    <div className="why-stat-label">{stat.label}</div>
+            <div className="why-stats-card chamfer-tl-md">
+              {SOLSUN_STATS.map((stat) => (
+                <div className="why-stat-item" key={stat.label}>
+                  <div className="why-stat-num">
+                    <Counter target={stat.target} />
+                    {stat.suffix && (
+                      <span className="stat-accent">{stat.suffix}</span>
+                    )}
                   </div>
-                ))}
-              </div>
-
-              <div className="why-photo-overlap chamfer-bl-frame">
-                <div
-                  className="why-photo-overlap-inner chamfer-bl-md"
-                  style={{ backgroundColor: "#FFFFFF", padding: "12px" }}
-                >
-                  <Img
-                    src="/assets/parco/solsun-preview.png"
-                    alt="SolSun multi-angle galvanized solar mounting structure"
-                    sizes={SIZES.collageTile}
-                    style={{ objectFit: "contain" }}
-                  />
+                  <div className="why-stat-label">{stat.label}</div>
                 </div>
-              </div>
+              ))}
             </div>
 
-            <div className="why-photo-tall chamfer-both-lg solsun-photo-zoom">
-              <Img
-                src="/assets/parco/solar-energy.jpg"
-                alt="Engineers inspecting SolSun galvanized solar mounting structures"
-                sizes={SIZES.collageTile}
-              />
-              <div className="solsun-photo-overlay" aria-hidden="true" />
+            <div className="why-photo-overlap chamfer-bl-frame">
+              <div
+                className="why-photo-overlap-inner chamfer-bl-md"
+                style={{ backgroundColor: "#FFFFFF", padding: "10px" }}
+              >
+                <Img
+                  src="/assets/parco/solsun-preview.png"
+                  alt="SolSun multi-angle galvanized solar mounting structure"
+                  sizes={SIZES.collageTile}
+                  style={{ objectFit: "contain" }}
+                />
+              </div>
             </div>
-          </Reveal>
-        </div>
+          </div>
+
+          <div className="why-photo-tall chamfer-both-lg solsun-photo-zoom">
+            <Img
+              src="/assets/parco/solar-energy.jpg"
+              alt="Engineers inspecting SolSun galvanized solar mounting structures"
+              sizes={SIZES.collageTile}
+            />
+            <div className="solsun-photo-overlay" aria-hidden="true" />
+          </div>
+        </Reveal>
 
         <Reveal delay={120} className="why-content">
           <Eyebrow light>
@@ -116,7 +108,12 @@ export function SolSunSection() {
 
           <div className="why-features-grid">
             {SOLSUN_FEATURES.map((feature, index) => (
-              <article className="why-feature-card chamfer-both-sm" key={feature.title}>
+              <Reveal
+                as="article"
+                delay={index * 80}
+                className="why-feature-card chamfer-both-sm"
+                key={feature.title}
+              >
                 <div className="why-feature-icon" aria-hidden="true">
                   {index % 2 === 0 ? (
                     <ShieldCheckIcon width={22} height={22} />
@@ -126,13 +123,13 @@ export function SolSunSection() {
                 </div>
                 <h3 className="why-feature-title">{feature.title}</h3>
                 <p className="why-feature-text">{feature.text}</p>
-              </article>
+              </Reveal>
             ))}
           </div>
 
-          <div style={{ marginTop: "8px" }}>
-            <Link href={ROUTES.contact} className="btn btn-primary btn-body">
-              Enquire for SolSun
+          <div className="solsun-cta-wrap">
+            <Link href={ROUTES.contact} className="btn btn-primary btn-body btn-view-products">
+              <span>Enquire for SolSun</span>
               <ArrowRightIcon width={15} height={15} aria-hidden="true" />
             </Link>
           </div>

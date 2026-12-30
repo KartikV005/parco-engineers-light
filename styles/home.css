@@ -610,6 +610,34 @@
   color: var(--color-accent-hover);
 }
 
+.products-view-all {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-view-products {
+  min-width: 224px;
+  height: 48px;
+  padding: 12px 30px;
+  box-shadow: 0 10px 24px rgba(232, 121, 56, 0.24);
+}
+
+.btn-view-products svg {
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+.btn-view-products:hover,
+.btn-view-products:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(212, 102, 37, 0.3);
+}
+
+.btn-view-products:hover svg,
+.btn-view-products:focus-visible svg {
+  transform: translateX(4px);
+}
+
 /* =========================================================
    OUR PROJECTS (STICKY STACKING CARDS)
    ========================================================= */
@@ -1383,42 +1411,88 @@
 .testimonials-content {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
+  min-width: 0;
+}
+
+.testimonials-header-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.testimonials-heading-compact {
+  font-size: clamp(36px, 3.8vw, 54px);
+}
+
+.testimonials-lead-compact {
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 520px;
+}
+
+.review-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.review-carousel-viewport {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  box-shadow: 0 12px 32px rgba(7, 39, 91, 0.08);
+}
+
+.review-carousel-track {
+  display: flex;
+  align-items: stretch;
+  transition: transform 0.55s var(--ease-smooth);
+  will-change: transform;
 }
 
 .review-card {
   position: relative;
-  isolation: isolate;
-  background-color: var(--color-border);
-  padding: 36px 38px;
-  margin-top: 8px;
+  flex: 0 0 100%;
+  width: 100%;
+  background-color: #FFFFFF;
+  padding: 22px 26px;
+  margin-top: 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-}
-
-.review-card::before {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  background-color: var(--color-bg-card);
-  clip-path: inherit;
-  z-index: -1;
-  pointer-events: none;
+  justify-content: space-between;
+  gap: 14px;
 }
 
 .review-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+}
+
+.review-quote-mark {
+  font-family: Georgia, serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 0.7;
+  color: var(--color-accent);
+  user-select: none;
 }
 
 .review-avatar {
-  width: 60px;
-  height: 60px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-steel);
   overflow: hidden;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .review-avatar img {
@@ -1428,25 +1502,62 @@
   object-position: top center;
 }
 
+.review-avatar-initials {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-navy-dark);
+}
+
 .review-stars {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   color: #F5B426;
 }
 
 .review-stars svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
+}
+
+.review-pending-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--color-accent-deep);
+  background-color: var(--color-accent-pale);
+  border: 1px solid rgba(232, 121, 56, 0.3);
+  border-radius: 999px;
+  padding: 3px 10px;
 }
 
 .review-quote {
   font-family: var(--font-body);
-  font-size: 22px;
+  font-size: 16px;
   font-weight: 400;
   font-style: italic;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--color-heading-dark);
+}
+
+.review-quote--placeholder {
+  font-style: normal;
+  font-size: 14.5px;
+  color: var(--color-body-gray);
+  background-color: var(--color-bg-warm);
+  border-left: 3px solid var(--color-accent);
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+
+.review-author-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
 }
 
 .review-author {
@@ -1455,17 +1566,80 @@
   gap: 2px;
 }
 
-.review-author-role {
-  font-size: 13px;
-  color: var(--color-body-gray);
-}
-
 .review-author-name {
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 23px;
   font-weight: 700;
   line-height: 1;
   color: var(--color-heading-dark);
+}
+
+.review-author-role {
+  font-size: 12.5px;
+  color: var(--color-body-gray);
+}
+
+.review-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.review-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.review-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--color-border-strong);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.review-dot:hover {
+  background-color: var(--color-accent-soft);
+}
+
+.review-dot.is-active {
+  width: 24px;
+  background-color: var(--color-accent);
+}
+
+.review-arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.review-arrow-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background-color: #FFFFFF;
+  color: var(--color-navy-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.review-arrow-btn:hover,
+.review-arrow-btn:focus-visible {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.testimonials-cta-wrap {
+  margin-top: 2px;
 }
 
 /* =========================================================

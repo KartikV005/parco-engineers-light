@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Reveal } from "@/components/common/Reveal";
 import { VideoModalProvider } from "@/components/common/VideoModal";
@@ -20,6 +21,7 @@ import { ServiceCard } from "@/components/sections/ServiceCard";
 import { TeamGrid } from "@/components/sections/TeamGrid";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import {
   LEADERSHIP_TEAM,
   PARCO_PRODUCTS,
@@ -82,13 +84,23 @@ export default function HomePage() {
             </Reveal>
 
             <div className="services-grid">
-              {PARCO_PRODUCTS.map((product, index) => (
+              {PARCO_PRODUCTS.slice(0, 4).map((product, index) => (
                 <ServiceCard
                   service={product}
                   delay={(index % 4) * 80}
                   key={product.slug ?? product.title}
                 />
               ))}
+            </div>
+
+            <div className="products-view-all">
+              <Link
+                href={ROUTES.products}
+                className="btn btn-primary btn-body btn-view-products"
+              >
+                <span>VIEW ALL PRODUCTS</span>
+                <ArrowRightIcon width={16} height={16} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>

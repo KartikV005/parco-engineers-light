@@ -286,6 +286,19 @@
     width: 100%;
   }
 
+  .review-card {
+    padding: 20px 18px;
+  }
+
+  .review-quote {
+    font-size: 15px;
+  }
+
+  .btn-view-products {
+    width: 100%;
+    max-width: 300px;
+  }
+
   .who-photo-overlap,
   .achieve-photo-overlap,
   .testi-photo-overlap {

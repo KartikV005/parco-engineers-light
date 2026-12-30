@@ -174,8 +174,27 @@
 }
 
 .solsun-section {
-  padding: 96px 0;
+  padding: 58px 0;
   color: #FFFFFF;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 16% 24%, rgba(20, 72, 150, 0.44) 0%, transparent 52%),
+    radial-gradient(circle at 86% 78%, rgba(232, 121, 56, 0.14) 0%, transparent 45%),
+    var(--color-navy-dark);
+}
+
+.solsun-section.navy-grid-bg::before {
+  animation: solsunGridDrift 28s linear infinite;
+}
+
+@keyframes solsunGridDrift {
+  0% {
+    background-position: 0 0, 0 0, 0 0;
+  }
+
+  100% {
+    background-position: 24px 24px, 96px 96px, 96px 96px;
+  }
 }
 
 .solsun-section .eyebrow-light {
@@ -184,25 +203,101 @@
 
 .solsun-section .section-heading {
   color: #FFFFFF;
+  font-size: clamp(38px, 4vw, 56px);
 }
 
 .solsun-section .body-copy {
-  color: rgba(242, 246, 252, 0.88);
+  color: rgba(242, 246, 252, 0.9);
+  font-size: 15px;
+  line-height: 1.52;
 }
 
 .solsun-section .body-copy strong {
   color: #FFFFFF;
 }
 
+.solsun-section .why-grid {
+  gap: 44px;
+  align-items: center;
+}
+
+.solsun-collage {
+  align-items: start;
+}
+
+.solsun-section .why-left-stack {
+  padding-top: 0;
+  gap: 12px;
+}
+
+.solsun-brand-banner {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  background: linear-gradient(135deg, rgba(232, 121, 56, 0.85) 0%, rgba(180, 203, 232, 0.55) 100%);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 14px 28px rgba(4, 18, 44, 0.34));
+  transition: transform 0.35s var(--ease-smooth), filter 0.35s ease;
+}
+
+.solsun-brand-banner::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F9FF 100%);
+  clip-path: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.solsun-brand-banner:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 18px 34px rgba(232, 121, 56, 0.28));
+}
+
+.solsun-brand-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.solsun-brand-logo {
+  height: 84px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.5s var(--ease-smooth);
+}
+
+.solsun-brand-banner:hover .solsun-brand-logo {
+  transform: scale(1.04);
+}
+
 .solsun-section .why-stats-card {
-  background-color: var(--color-navy-mid);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, rgba(20, 72, 150, 0.52) 0%, var(--color-navy-mid) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-top: 3px solid var(--color-accent);
   color: #FFFFFF;
-  box-shadow: 0 18px 40px rgba(7, 39, 91, 0.35);
+  padding: 18px 16px;
+  gap: 12px;
+  box-shadow: 0 18px 38px rgba(4, 18, 44, 0.36);
+}
+
+.solsun-section .why-stat-item {
+  width: 100%;
+}
+
+.solsun-section .why-stat-item + .why-stat-item {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .solsun-section .why-stat-num {
+  font-size: 46px;
   color: var(--color-accent);
 }
 
@@ -211,16 +306,27 @@
 }
 
 .solsun-section .why-stat-label {
-  color: rgba(227, 236, 249, 0.88);
+  color: #FFFFFF;
+  opacity: 0.92;
+  font-size: 12px;
+  margin-top: 3px;
 }
 
 .solsun-section .why-photo-overlap {
   background-color: var(--color-navy-dark);
+  padding: 10px 10px 0 0;
+}
+
+.solsun-section .why-photo-overlap-inner {
+  height: 162px;
+  border: 1px solid rgba(201, 218, 238, 0.45);
 }
 
 .solsun-section .why-photo-tall {
   position: relative;
-  box-shadow: 0 22px 48px rgba(7, 39, 91, 0.42);
+  height: 454px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 22px 48px rgba(4, 18, 44, 0.45);
 }
 
 .solsun-photo-zoom img {
@@ -234,113 +340,90 @@
 .solsun-photo-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(7, 39, 91, 0.08) 0%, rgba(7, 39, 91, 0.35) 60%, rgba(7, 39, 91, 0.88) 100%);
+  background: linear-gradient(180deg, rgba(7, 39, 91, 0.06) 0%, rgba(7, 39, 91, 0.28) 58%, rgba(7, 39, 91, 0.84) 100%);
   pointer-events: none;
 }
 
+.solsun-section .why-content {
+  gap: 14px;
+}
+
+.solsun-section .eyebrow {
+  margin-bottom: 2px;
+}
+
+.solsun-section .why-features-grid {
+  gap: 14px;
+  margin-top: 4px;
+}
+
 .solsun-section .why-feature-card {
-  background-color: rgba(255, 255, 255, 0.18);
+  background-color: rgba(180, 203, 232, 0.26);
+  padding: 18px 18px 20px;
+  gap: 8px;
+  box-shadow: 0 10px 26px rgba(4, 18, 44, 0.24);
 }
 
 .solsun-section .why-feature-card::before {
-  background-color: var(--color-navy-mid);
+  background: linear-gradient(160deg, #123F85 0%, var(--color-navy-mid) 100%);
 }
 
 .solsun-section .why-feature-card:hover {
   background-color: var(--color-accent);
+  box-shadow: 0 16px 34px rgba(4, 18, 44, 0.36);
 }
 
 .solsun-section .why-feature-icon {
-  background-color: rgba(232, 121, 56, 0.18);
-  border-color: rgba(232, 121, 56, 0.4);
+  width: 40px;
+  height: 40px;
+  background-color: rgba(232, 121, 56, 0.2);
+  border: 1px solid rgba(232, 121, 56, 0.5);
   color: var(--color-accent);
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.solsun-section .why-feature-card:hover .why-feature-icon {
+  background-color: rgba(232, 121, 56, 0.3);
+  border-color: var(--color-accent);
+  transform: scale(1.06);
 }
 
 .solsun-section .why-feature-title {
+  font-size: 24px;
   color: #FFFFFF;
 }
 
 .solsun-section .why-feature-text {
-  color: rgba(227, 236, 249, 0.88);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(227, 236, 249, 0.92);
 }
 
-.solsun-left-col {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.solsun-brand-banner {
-  position: relative;
-  isolation: isolate;
-  background-color: rgba(232, 121, 56, 0.65);
-  padding: 18px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  filter: drop-shadow(0 16px 34px rgba(0, 0, 0, 0.24));
-}
-
-.solsun-brand-banner::before {
-  content: "";
-  position: absolute;
-  inset: 1.5px;
-  background-color: #FFFFFF;
-  clip-path: inherit;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.solsun-brand-logo-wrap {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-}
-
-.solsun-brand-logo {
-  height: 76px;
-  width: auto;
-  max-width: 180px;
-  object-fit: contain;
-}
-
-.solsun-brand-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-left: 20px;
-  border-left: 2px solid var(--color-border);
-}
-
-.solsun-brand-tag {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.solsun-brand-sub {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--color-navy-dark);
+.solsun-cta-wrap {
+  margin-top: 6px;
 }
 
 @media (max-width: 640px) {
-  .solsun-brand-banner {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 18px 20px;
+  .solsun-section {
+    padding: 48px 0;
   }
 
-  .solsun-brand-meta {
-    padding-left: 0;
-    padding-top: 12px;
-    border-left: none;
-    border-top: 1px solid var(--color-border);
-    width: 100%;
+  .solsun-section .why-photo-tall {
+    height: 280px;
+  }
+
+  .solsun-brand-banner {
+    padding: 12px 16px;
+  }
+
+  .solsun-brand-logo {
+    height: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solsun-section.navy-grid-bg::before {
+    animation: none !important;
   }
 }
 

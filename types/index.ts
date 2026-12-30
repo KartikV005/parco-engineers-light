@@ -97,3 +97,15 @@ export interface StatEntry {
   suffix?: string;
   label: string;
 }
+
+export interface TestimonialItem {
+  id: string;
+  name: string;
+  role: string;
+  quote: string;
+  rating: number | null;
+  avatar?: string;
+  avatarAlt?: string;
+  initials: string;
+  isPlaceholder?: boolean;
+}
