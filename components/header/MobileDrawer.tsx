@@ -6,11 +6,10 @@ import { useEffect, useState } from "react";
 import { Img } from "@/components/ui/Img";
 import { SITE } from "@/lib/content";
 import {
-  MOBILE_CAPABILITIES_SUBMENU,
-  MOBILE_PRODUCTS_SUBMENU,
+  APPLICATION_RANGE_LINKS,
+  GALVANIZED_CATEGORY_TREE,
   ROUTES,
 } from "@/lib/navigation";
-import type { NavLink } from "@/types";
 
 interface MobileDrawerProps {
   open: boolean;
@@ -18,25 +17,23 @@ interface MobileDrawerProps {
   activeLabel: string | null;
 }
 
-interface SubMenu {
-  label: string;
-  items: NavLink[];
-}
-
-const SUB_MENUS: Record<string, SubMenu> = {
-  Products: { label: "Products", items: MOBILE_PRODUCTS_SUBMENU },
-  Capabilities: { label: "Capabilities", items: MOBILE_CAPABILITIES_SUBMENU },
-};
-
 export function MobileDrawer({ open, onClose, activeLabel }: MobileDrawerProps) {
-  const defaultSubMenu =
-    activeLabel && SUB_MENUS[activeLabel] ? activeLabel : null;
-  const [openSubMenu, setOpenSubMenu] = useState<string | null>(defaultSubMenu);
+  const [openSubMenu, setOpenSubMenu] = useState<string | null>(
+    activeLabel === "Products" || activeLabel === "Application Range"
+      ? activeLabel
+      : null,
+  );
+  const [galvanizedOpen, setGalvanizedOpen] = useState(false);
+  const [openCategory, setOpenCategory] = useState<string | null>(null);
 
   const [lastActiveLabel, setLastActiveLabel] = useState(activeLabel);
   if (lastActiveLabel !== activeLabel) {
     setLastActiveLabel(activeLabel);
-    setOpenSubMenu(defaultSubMenu);
+    setOpenSubMenu(
+      activeLabel === "Products" || activeLabel === "Application Range"
+        ? activeLabel
+        : null,
+    );
   }
 
   useEffect(() => {
@@ -107,6 +104,7 @@ export function MobileDrawer({ open, onClose, activeLabel }: MobileDrawerProps) 
             </Link>
           </li>
 
+          {/* Nested Products Accordion */}
           <li className="mobile-has-sub">
             <button
               className="mobile-sub-toggle"
@@ -116,11 +114,88 @@ export function MobileDrawer({ open, onClose, activeLabel }: MobileDrawerProps) 
             >
               Products <span>{openSubMenu === "Products" ? "−" : "+"}</span>
             </button>
-            <ul
-              className={`mobile-sub-menu${openSubMenu === "Products" ? " is-open" : ""}`}
+            <div className={`mobile-sub-menu${openSubMenu === "Products" ? " is-open" : ""}`}>
+              <Link href={ROUTES.products} onClick={onClose}>
+                All Products
+              </Link>
+
+              <button
+                type="button"
+                className="mobile-nested-toggle"
+                aria-expanded={galvanizedOpen}
+                onClick={() => setGalvanizedOpen((v) => !v)}
+              >
+                <span>Galvanized Product</span>
+                <span>{galvanizedOpen ? "−" : "+"}</span>
+              </button>
+
+              <div className={`mobile-nested-list${galvanizedOpen ? " is-open" : ""}`}>
+                <Link href={ROUTES.galvanizedProducts} onClick={onClose}>
+                  All Galvanized Categories
+                </Link>
+                {GALVANIZED_CATEGORY_TREE.map((group) => {
+                  const isCatOpen = openCategory === group.label;
+                  return (
+                    <div key={group.href}>
+                      <button
+                        type="button"
+                        className="mobile-nested-toggle"
+                        aria-expanded={isCatOpen}
+                        onClick={() =>
+                          setOpenCategory((prev) =>
+                            prev === group.label ? null : group.label,
+                          )
+                        }
+                      >
+                        <span>{group.label}</span>
+                        <span>{isCatOpen ? "−" : "+"}</span>
+                      </button>
+                      <div
+                        className={`mobile-nested-items mobile-nested-list${
+                          isCatOpen ? " is-open" : ""
+                        }`}
+                      >
+                        <Link href={group.href} onClick={onClose}>
+                          Overview — {group.label}
+                        </Link>
+                        {group.items.map((item) => (
+                          <Link key={item.href} href={item.href} onClick={onClose}>
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <Link href={ROUTES.siteBarricade} onClick={onClose}>
+                Site Barricade System
+              </Link>
+              <Link href={ROUTES.galvanizedFencing} onClick={onClose}>
+                Galvanized Fencing System
+              </Link>
+            </div>
+          </li>
+
+          {/* Application Range Accordion */}
+          <li className="mobile-has-sub">
+            <button
+              className="mobile-sub-toggle"
+              type="button"
+              aria-expanded={openSubMenu === "Application Range"}
+              onClick={() => toggleSubMenu("Application Range")}
             >
-              {SUB_MENUS.Products.items.map((item) => (
-                <li key={`${item.label}-${item.href}`}>
+              Application Range{" "}
+              <span>{openSubMenu === "Application Range" ? "−" : "+"}</span>
+            </button>
+            <ul
+              className={`mobile-sub-menu${
+                openSubMenu === "Application Range" ? " is-open" : ""
+              }`}
+            >
+              {APPLICATION_RANGE_LINKS.map((item) => (
+                <li key={item.href}>
                   <Link href={item.href} onClick={onClose}>
                     {item.label}
                   </Link>
@@ -129,15 +204,6 @@ export function MobileDrawer({ open, onClose, activeLabel }: MobileDrawerProps) 
             </ul>
           </li>
 
-          <li>
-            <Link
-              href={ROUTES.industries}
-              className={activeLabel === "Industries" ? "active" : undefined}
-              onClick={onClose}
-            >
-              Industries
-            </Link>
-          </li>
           <li>
             <Link
               href={ROUTES.projects}
@@ -147,36 +213,22 @@ export function MobileDrawer({ open, onClose, activeLabel }: MobileDrawerProps) 
               Projects
             </Link>
           </li>
-
-          <li className="mobile-has-sub">
-            <button
-              className="mobile-sub-toggle"
-              type="button"
-              aria-expanded={openSubMenu === "Capabilities"}
-              onClick={() => toggleSubMenu("Capabilities")}
+          <li>
+            <Link
+              href={ROUTES.blogs}
+              className={activeLabel === "Blogs" ? "active" : undefined}
+              onClick={onClose}
             >
-              Capabilities <span>{openSubMenu === "Capabilities" ? "−" : "+"}</span>
-            </button>
-            <ul
-              className={`mobile-sub-menu${openSubMenu === "Capabilities" ? " is-open" : ""}`}
-            >
-              {SUB_MENUS.Capabilities.items.map((item) => (
-                <li key={`${item.label}-${item.href}`}>
-                  <Link href={item.href} onClick={onClose}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+              Blogs
+            </Link>
           </li>
-
           <li>
             <Link
               href={ROUTES.contact}
-              className={activeLabel === "Contact" ? "active" : undefined}
+              className={activeLabel === "Contact Us" ? "active" : undefined}
               onClick={onClose}
             >
-              Contact
+              Contact Us
             </Link>
           </li>
         </ul>
@@ -186,7 +238,7 @@ export function MobileDrawer({ open, onClose, activeLabel }: MobileDrawerProps) 
           className="btn btn-primary mobile-drawer-cta"
           onClick={onClose}
         >
-          Request a Quote
+          <span>Request a Quote</span>
         </Link>
       </div>
     </div>

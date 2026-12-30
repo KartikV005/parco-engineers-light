@@ -31,10 +31,11 @@ const CONTACT_CARDS: Array<{
 }> = [
     {
       Icon: PhoneIcon,
-      label: "Phone",
+      label: "Phone & Plant Desk",
       lines: [
         { text: SITE.phone, href: SITE.phoneHref },
         { text: SITE.phoneSecondary, href: SITE.phoneSecondaryHref },
+        { text: `Plant: ${SITE.phonePlant}`, href: SITE.phonePlantHref },
       ],
     },
     {
@@ -48,7 +49,13 @@ const CONTACT_CARDS: Array<{
     {
       Icon: MapPinIcon,
       label: "Head Office",
-      lines: [{ text: SITE.headOfficeShort }],
+      lines: [
+        { text: SITE.headOfficeShort },
+        {
+          text: "Get Google Maps Directions",
+          href: "https://maps.google.com/?q=401+Skyline+Epitome+Vidyavihar+West+Mumbai+400086",
+        },
+      ],
     },
   ];
 

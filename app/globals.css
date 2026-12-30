@@ -28,6 +28,7 @@
 @import "../styles/page-about.css" layer(components);
 @import "../styles/page-services.css" layer(components);
 @import "../styles/pages-misc.css" layer(components);
+@import "../styles/pages-inner.css" layer(components);
 
 /* =========================================================
    TAILWIND THEME — mapped 1:1 to the original CSS custom

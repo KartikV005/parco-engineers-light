@@ -107,13 +107,13 @@ export function Footer({
                 <Link href={ROUTES.about}>About Us</Link>
               </li>
               <li>
-                <Link href={ROUTES.industries}>Industries</Link>
+                <Link href={ROUTES.applicationRange}>Application Range</Link>
               </li>
               <li>
                 <Link href={ROUTES.projects}>Projects</Link>
               </li>
               <li>
-                <Link href={ROUTES.team}>Our Team</Link>
+                <Link href={ROUTES.blogs}>Blogs</Link>
               </li>
             </ul>
           </div>
@@ -122,49 +122,39 @@ export function Footer({
             <h3 className="footer-col-title">Products</h3>
             <ul className="footer-links">
               <li>
-                <Link href={`${ROUTES.products}#galvanized-steel-angles`}>
-                  Galvanized Angles
-                </Link>
+                <Link href={ROUTES.galvanizedProducts}>Galvanized Product</Link>
               </li>
               <li>
-                <Link href={`${ROUTES.products}#gi-channels-beams`}>
-                  GI Channels &amp; Beams
-                </Link>
+                <Link href={ROUTES.structures}>Structures &amp; Channels</Link>
               </li>
               <li>
-                <Link href={`${ROUTES.products}#cable-tray-systems`}>
-                  Cable Tray Systems
-                </Link>
+                <Link href={ROUTES.cableTraySystem}>Cable Tray Systems</Link>
               </li>
               <li>
-                <Link href={`${ROUTES.products}#industrial-gratings`}>
-                  Industrial Gratings
-                </Link>
+                <Link href={ROUTES.gratings}>Industrial Gratings</Link>
               </li>
               <li>
-                <Link href={`${ROUTES.home}#solsun`}>
-                  SolSun Solar <span className="badge-new">Flagship</span>
+                <Link href={ROUTES.siteBarricade}>
+                  SITEGUARD <span className="badge-new">Modular</span>
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="footer-nav-col">
-            <h3 className="footer-col-title">Capabilities</h3>
+            <h3 className="footer-col-title">Applications</h3>
             <ul className="footer-links">
               <li>
-                <Link href={solutionsHref}>Hot-Dip Galvanizing</Link>
+                <Link href={ROUTES.dataCenterSolutions}>Data Center Solutions</Link>
               </li>
               <li>
-                <Link href={solutionsHref}>Steel Fabrication</Link>
+                <Link href={ROUTES.warehouseSolutions}>Warehouse Solutions</Link>
               </li>
               <li>
-                <Link href={`${ROUTES.home}#certifications`}>
-                  Quality &amp; ISO
-                </Link>
+                <Link href={ROUTES.solarStructures}>Solar Structures</Link>
               </li>
               <li>
-                <Link href={ROUTES.careers}>Careers</Link>
+                <Link href={ROUTES.galvanizedFencing}>Fencing Systems</Link>
               </li>
             </ul>
           </div>

@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Reveal } from "@/components/common/Reveal";
 import { VideoModalProvider } from "@/components/common/VideoModal";
 import { BackToTop } from "@/components/footer/BackToTop";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
+import { ProjectsFilterGrid } from "@/components/sections/inner/ProjectsFilterGrid";
 import { PageHero } from "@/components/sections/PageHero";
-import { ProjectsStack } from "@/components/sections/ProjectsStack";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { PROJECTS_PAGE } from "@/lib/content";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import { ROUTES } from "@/lib/navigation";
+import { PORTFOLIO_PROJECTS } from "@/lib/projects-data";
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Explore PARCO Engineers' verified infrastructure, metro rail, port, thermal power, and smart city galvanized steel supplies across India.",
+    "Explore PARCO Engineers' verified infrastructure, metro rail, container port, thermal power, real estate, and healthcare galvanized steel project references across India.",
 };
 
 export default function ProjectsPage() {
@@ -25,7 +27,10 @@ export default function ProjectsPage() {
       <Header />
 
       <main>
-        <PageHero title="Our Projects" />
+        <PageHero
+          title="Our Projects"
+          subtitle="Verified infrastructure, energy, metro rail, real estate, and industrial projects supported by PARCO Engineers' hot-dip galvanized steel supplies."
+        />
 
         <section className="projects-page-section" id="projects">
           <div className="projects-top-band dot-grid-bg">
@@ -35,13 +40,14 @@ export default function ProjectsPage() {
                 <div className="projects-header-left">
                   <Eyebrow light>Our Projects</Eyebrow>
                   <h2 className="section-heading section-heading-light">
-                    OUR PROJECTS
+                    TRANSFORMING INFRASTRUCTURE ACROSS INDIA
                   </h2>
                 </div>
                 <div className="projects-header-right">
                   <p className="body-copy body-copy-light">
-                    Supporting India&apos;s infrastructure growth with dependable
-                    galvanized steel products and engineering solutions.
+                    Supporting landmark airports, ports, metro lines, thermal power
+                    stations, and smart townships with ASTM A123 &amp; ISO 1461
+                    galvanized steel.
                   </p>
                 </div>
               </Reveal>
@@ -49,16 +55,31 @@ export default function ProjectsPage() {
           </div>
 
           <div className="container projects-page-stack-wrap">
-            <ProjectsStack
-              projects={PROJECTS_PAGE}
-              linkHref={ROUTES.contact}
-              linkVerb="Enquire about"
-              mediaChamfer="both-lg"
-            />
+            <ProjectsFilterGrid projects={PORTFOLIO_PROJECTS} />
           </div>
         </section>
 
         <WhyChooseUs />
+
+        <section className="inner-cta-band navy-grid-bg">
+          <div className="container inner-cta-row">
+            <div className="inner-cta-copy">
+              <Eyebrow light>Trusted Across 1,500+ Clients</Eyebrow>
+              <h2 className="section-heading section-heading-on-dark">
+                Supplying Strength to Your Next Infrastructure Milestone
+              </h2>
+              <p className="body-copy">
+                Discuss your project BOQ with PARCO Engineers for ready-stock dispatch
+                or custom hot-dip galvanized fabrication.
+              </p>
+            </div>
+            <Link href={ROUTES.contact} className="btn btn-primary btn-body">
+              <span>Request a Quote</span>
+              <ArrowRightIcon width={15} height={15} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
         <Testimonials
           extraBottomPadding
           mirrored

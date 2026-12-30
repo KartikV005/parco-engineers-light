@@ -1,14 +1,31 @@
 import type { MetadataRoute } from "next";
 
+import { BLOG_POSTS } from "@/lib/blogs-data";
 import { SITE } from "@/lib/content";
+import {
+  ALL_CATALOGUE_PRODUCTS,
+  PRODUCT_CATEGORIES,
+} from "@/lib/products-data";
+
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
+  const lastModified = new Date();
+
+  const staticRoutes = [
     "",
     "/about-us",
     "/products",
-    "/industries-we-serve",
+    "/products/galvanized-products",
+    "/products/galvanized-products/sheets",
+    "/products/site-barricade-system",
+    "/products/galvanized-fencing-system",
+    "/application-range",
+    "/application-range/data-center-solutions",
+    "/application-range/warehouse-infrastructure-solutions",
     "/projects",
+    "/blogs",
+    "/industries-we-serve",
     "/capabilities",
     "/services",
     "/team",
@@ -16,13 +33,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact-us",
   ];
 
-  const lastModified = new Date();
+  const categoryRoutes = PRODUCT_CATEGORIES.map(
+    (cat) => `/products/galvanized-products/${cat.slug}`,
+  );
 
-  return routes.map((route) => ({
+  const productRoutes = ALL_CATALOGUE_PRODUCTS.filter(
+    (p) => p.categorySlug !== "special-systems",
+  ).map((prod) => prod.href);
+
+  const blogRoutes = BLOG_POSTS.map((post) => `/blogs/${post.slug}`);
+
+  const allRoutes = [
+    ...staticRoutes,
+    ...categoryRoutes,
+    ...productRoutes,
+    ...blogRoutes,
+  ];
+
+  return allRoutes.map((route) => ({
     url: `${SITE.url}${route}`,
     lastModified,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.8,
+    changeFrequency: route === "" || route === "/blogs" ? "weekly" : "monthly",
+    priority: route === "" ? 1 : route.startsWith("/products/") ? 0.85 : 0.8,
   }));
 }
-export const dynamic = "force-static";

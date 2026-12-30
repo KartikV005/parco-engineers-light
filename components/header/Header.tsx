@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { MobileDrawer } from "@/components/header/MobileDrawer";
+import { ChevronRightIcon } from "@/components/ui/icons";
 import { Img } from "@/components/ui/Img";
 import { SITE } from "@/lib/content";
 import { MAIN_NAV, ROUTES, activeNavLabel } from "@/lib/navigation";
@@ -43,7 +44,7 @@ export function Header() {
                 const isActive = activeLabel === item.label;
                 const linkClass = `nav-link${isActive ? " active" : ""}`;
 
-                if (!item.children) {
+                if (!item.children && !item.groups) {
                   return (
                     <li className="nav-item" key={item.label}>
                       <Link
@@ -70,21 +71,98 @@ export function Header() {
                         +
                       </span>
                     </Link>
+
                     <ul className="dropdown-menu">
-                      {item.children.map((child) => (
-                        <li key={`${child.label}-${child.href}`}>
-                          <Link
-                            href={child.href}
-                            className={
-                              isActive && child.href === pathname
-                                ? "is-current"
-                                : undefined
-                            }
-                          >
-                            {child.label}
-                          </Link>
-                        </li>
-                      ))}
+                      {item.groups ? (
+                        <>
+                          <li>
+                            <Link
+                              href={ROUTES.products}
+                              className={pathname === ROUTES.products ? "is-current" : undefined}
+                            >
+                              All Products
+                            </Link>
+                          </li>
+                          <li className="dropdown-has-sub">
+                            <Link
+                              href={ROUTES.galvanizedProducts}
+                              className={
+                                pathname.startsWith(ROUTES.galvanizedProducts)
+                                  ? "is-current"
+                                  : undefined
+                              }
+                            >
+                              <span>Galvanized Product</span>
+                              <ChevronRightIcon className="dropdown-caret" width={14} height={14} aria-hidden="true" />
+                            </Link>
+                            <ul className="dropdown-submenu">
+                              {item.groups.map((group) => (
+                                <li className="dropdown-has-sub" key={group.href}>
+                                  <Link
+                                    href={group.href}
+                                    className={
+                                      pathname.startsWith(group.href)
+                                        ? "is-current"
+                                        : undefined
+                                    }
+                                  >
+                                    <span>{group.label}</span>
+                                    <ChevronRightIcon
+                                      className="dropdown-caret"
+                                      width={14}
+                                      height={14}
+                                      aria-hidden="true"
+                                    />
+                                  </Link>
+                                  <ul className="dropdown-submenu dropdown-submenu--wide">
+                                    {group.items.map((prod) => (
+                                      <li key={prod.href}>
+                                        <Link
+                                          href={prod.href}
+                                          className={
+                                            pathname === prod.href ? "is-current" : undefined
+                                          }
+                                        >
+                                          {prod.label}
+                                        </Link>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </li>
+                              ))}
+                            </ul>
+                          </li>
+                          <li>
+                            <Link
+                              href={ROUTES.siteBarricade}
+                              className={pathname === ROUTES.siteBarricade ? "is-current" : undefined}
+                            >
+                              Site Barricade System
+                            </Link>
+                          </li>
+                          <li>
+                            <Link
+                              href={ROUTES.galvanizedFencing}
+                              className={
+                                pathname === ROUTES.galvanizedFencing ? "is-current" : undefined
+                              }
+                            >
+                              Galvanized Fencing System
+                            </Link>
+                          </li>
+                        </>
+                      ) : (
+                        item.children?.map((child) => (
+                          <li key={`${child.label}-${child.href}`}>
+                            <Link
+                              href={child.href}
+                              className={pathname === child.href ? "is-current" : undefined}
+                            >
+                              {child.label}
+                            </Link>
+                          </li>
+                        ))
+                      )}
                     </ul>
                   </li>
                 );
@@ -93,8 +171,8 @@ export function Header() {
           </nav>
 
           <div className="header-actions">
-            <Link href={ROUTES.contact} className="btn btn-primary btn-header">
-              Request a Quote
+            <Link href={ROUTES.contact} className="btn btn-primary btn-header main-btn">
+              <span>Request a Quote</span>
             </Link>
             <button
               className="mobile-menu-toggle"

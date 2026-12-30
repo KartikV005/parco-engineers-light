@@ -7,112 +7,77 @@ import { BackToTop } from "@/components/footer/BackToTop";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { PageHero } from "@/components/sections/PageHero";
-import { ProjectsStack } from "@/components/sections/ProjectsStack";
-import { ServiceCard } from "@/components/sections/ServiceCard";
-import { SolSunSection } from "@/components/sections/home/SolSunSection";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { PARCO_PRODUCTS, PROJECTS, SITE } from "@/lib/content";
+import { ArrowRightIcon } from "@/components/ui/icons";
+import { Img } from "@/components/ui/Img";
 import { SIZES } from "@/lib/image-sizes";
-import { ROUTES } from "@/lib/navigation";
+import { MAIN_PRODUCT_CATEGORIES } from "@/lib/products-data";
 
 export const metadata: Metadata = {
-  title: "Products",
+  title: "Products | PARCO Engineers",
   description:
-    "Explore PARCO Engineers' hot-dip galvanized steel angles, GI channels & beams, earthing flats & rods, galvanized plates, cable trays, gratings, handrails, SolSun solar structures, sheets, and structural steel.",
-};
-
-const PRODUCT_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "PARCO Engineers Product Catalog",
-  itemListElement: PARCO_PRODUCTS.map((product, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    item: {
-      "@type": "Product",
-      name: product.title,
-      description: product.description,
-      image: `${SITE.url}${product.image}`,
-      brand: { "@type": "Brand", name: SITE.shortName },
-    },
-  })),
+    "Explore PARCO Engineers' three primary product categories: Galvanized Product, Site Barricade System (SITEGUARD), and Galvanized Fencing System (FARMGUARD).",
 };
 
 export default function ProductsPage() {
   return (
     <VideoModalProvider>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(PRODUCT_SCHEMA) }}
-      />
       <Header />
 
       <main>
-        <PageHero title="Our Products" />
+        <PageHero
+          title="Our Products"
+          subtitle="Hot-dip galvanized steel sections, modular SITEGUARD barricades, and FARMGUARD perimeter fencing engineered to international standards."
+        />
 
-        <section className="services-section" id="products-catalog">
+        <section className="inner-section inner-section--alt" id="products-catalog">
           <div className="container">
             <Reveal className="section-header-center">
-              <Eyebrow centered>350+ Product SKUs</Eyebrow>
-              <h2 className="section-heading">OUR PRODUCTS</h2>
+              <Eyebrow centered>Product Categories</Eyebrow>
+              <h2 className="section-heading">Explore Our Product Range</h2>
               <p className="section-subtitle">
-                Engineered steel products designed for strength, durability and
-                dependable industrial performance.
+                Select a core product division below to browse categories, technical
+                specifications, and standard galvanized sizes.
               </p>
             </Reveal>
 
-            <div className="services-grid">
-              {PARCO_PRODUCTS.map((product, index) => (
-                <div
-                  id={product.slug}
-                  key={product.slug ?? product.title}
-                  style={{ scrollMarginTop: "116px" }}
+            <div className="category-directory-grid">
+              {MAIN_PRODUCT_CATEGORIES.map((category, index) => (
+                <Reveal
+                  as="article"
+                  key={category.id}
+                  delay={index * 80}
+                  className="service-card chamfer-both-lg"
                 >
-                  <ServiceCard
-                    service={{ ...product, href: ROUTES.contact }}
-                    delay={(index % 4) * 80}
-                    sizes={SIZES.quarter}
-                  />
-                </div>
+                  <Link
+                    href={category.href}
+                    className="service-card-media service-card-media--studio"
+                  >
+                    <Img
+                      className="service-card-bg service-card-bg--contain"
+                      src={category.image}
+                      alt={category.imageAlt}
+                      sizes={SIZES.third}
+                    />
+                  </Link>
+                  <div className="service-card-body">
+                    <h3 className="service-card-title">{category.name}</h3>
+                    <p className="service-card-desc">{category.description}</p>
+                    <div style={{ marginTop: "auto", paddingTop: "8px" }}>
+                      <Link href={category.href} className="btn btn-primary btn-body">
+                        <span>{category.ctaLabel}</span>
+                        <ArrowRightIcon width={14} height={14} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </Reveal>
               ))}
             </div>
-
-            <div style={{ textAlign: "center", marginTop: "48px" }}>
-              <Link href={ROUTES.contact} className="btn btn-primary btn-body">
-                Request Technical Catalogue &amp; Quote
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <SolSunSection />
-
-        <section className="projects-section" id="projects">
-          <div className="container">
-            <Reveal className="projects-header-row">
-              <div className="projects-header-left">
-                <Eyebrow>Field Proven</Eyebrow>
-                <h2 className="section-heading">Projects Powered by PARCO Steel</h2>
-              </div>
-              <div className="projects-header-right">
-                <p className="body-copy">
-                  Supporting India&apos;s infrastructure growth with dependable
-                  galvanized steel products and engineering solutions.
-                </p>
-              </div>
-            </Reveal>
-
-            <ProjectsStack
-              projects={PROJECTS.slice(0, 3)}
-              linkHref={ROUTES.contact}
-              linkVerb="Enquire about"
-              mediaChamfer="both-lg"
-            />
           </div>
         </section>
       </main>
 
-      <Footer solutionsHref={ROUTES.capabilities} />
+      <Footer />
       <BackToTop />
     </VideoModalProvider>
   );

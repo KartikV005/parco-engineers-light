@@ -5,9 +5,135 @@ export interface NavLink {
   href: string;
 }
 
+export interface NavCategoryGroup {
+  label: string;
+  href: string;
+  items: NavLink[];
+}
+
 export interface NavItem extends NavLink {
-  /** Rendered as a hover dropdown in the desktop header. */
+  /** Rendered as a hover dropdown / mega menu in the desktop header. */
   children?: NavLink[];
+  /** Nested category columns for multi-level menus like Products. */
+  groups?: NavCategoryGroup[];
+}
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface ProductSpecRow {
+  label: string;
+  value: string;
+}
+
+export interface ProductItem {
+  id: string;
+  slug: string;
+  categorySlug: string;
+  categoryName: string;
+  name: string;
+  shortTitle: string;
+  badge: string;
+  href: string;
+  image: string;
+  imageAlt: string;
+  gallery: Array<{ src: string; alt: string }>;
+  intro: string;
+  description: string;
+  specs: ProductSpecRow[];
+  standardSizes?: string[];
+  materialInfo: string;
+  galvanizingInfo: string;
+  applications: string[];
+  benefits: string[];
+  relatedSlugs: string[];
+  faqs: FaqEntry[];
+  referenceUrl: string;
+  verificationStatus: "verified" | "partial-brochure-verified";
+  verificationNote?: string;
+}
+
+export interface MainProductCategoryCard {
+  id: string;
+  name: string;
+  href: string;
+  image: string;
+  imageAlt: string;
+  description: string;
+  ctaLabel: string;
+}
+
+export interface ProductCategory {
+  id: string;
+  slug: string;
+  name: string;
+  badge: string;
+  href: string;
+  bannerImage: string;
+  bannerAlt: string;
+  intro: string;
+  description: string;
+  overview: string;
+  applications: string[];
+  highlights: string[];
+  productSlugs: string[];
+}
+
+export interface ApplicationChallenge {
+  title: string;
+  detail: string;
+}
+
+export interface ApplicationProductRef {
+  title: string;
+  description: string;
+  href: string;
+  image: string;
+}
+
+export interface ApplicationComparisonRow {
+  feature: string;
+  galvanized: string;
+  ordinary: string;
+}
+
+export interface ApplicationSolution {
+  slug: string;
+  name: string;
+  eyebrow: string;
+  href: string;
+  heroImage: string;
+  heroAlt: string;
+  intro: string;
+  overview: string[];
+  challenges: ApplicationChallenge[];
+  benefits: Array<{ title: string; detail: string }>;
+  applicationsList: string[];
+  relevantProducts: ApplicationProductRef[];
+  comparisonRows?: ApplicationComparisonRow[];
+  faqs: FaqEntry[];
+}
+
+export interface BlogArticleBlock {
+  type: "heading" | "paragraph" | "list";
+  text?: string;
+  items?: string[];
+}
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  date: string;
+  dateLabel: string;
+  category: string;
+  excerpt: string;
+  readTime: string;
+  image: string;
+  imageAlt: string;
+  blocks: BlogArticleBlock[];
+  relatedSlugs?: string[];
 }
 
 export interface PartnerLogo {

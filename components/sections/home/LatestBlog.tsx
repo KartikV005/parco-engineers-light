@@ -2,41 +2,15 @@ import Link from "next/link";
 
 import { Reveal } from "@/components/common/Reveal";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import { Img } from "@/components/ui/Img";
+import { BLOG_POSTS } from "@/lib/blogs-data";
 import { SIZES } from "@/lib/image-sizes";
 import { ROUTES } from "@/lib/navigation";
 
-const POSTS = [
-  {
-    image: "/assets/parco/galvanization-process.jpg",
-    imageAlt: "Hot-dip galvanizing bath line at PARCO Engineers",
-    category: "Galvanizing",
-    title: "Hot-Dip Galvanizing: Metallurgy & Long-Term Corrosion Protection",
-    date: "2026-01-17",
-    dateLabel: "Technical Guide",
-    href: ROUTES.capabilities,
-  },
-  {
-    image: "/assets/parco/solar-energy.jpg",
-    imageAlt: "SolSun solar mounting structure installation",
-    category: "Solar Energy",
-    title: "Multi-Angle SolSun Mounting Structures for Indian Solar Sites",
-    date: "2026-01-17",
-    dateLabel: "Product Spotlight",
-    href: `${ROUTES.home}#solsun`,
-  },
-  {
-    image: "/assets/parco/metro-infra.png",
-    imageAlt: "Elevated metro rail and freight infrastructure",
-    category: "Infrastructure",
-    title: "Galvanized Steel Systems in Metro Rail & Airport Construction",
-    date: "2026-01-17",
-    dateLabel: "Industry Insights",
-    href: ROUTES.projects,
-  },
-];
-
 export function LatestBlog() {
+  const featured = BLOG_POSTS.slice(0, 3);
+
   return (
     <section className="blog-section" id="blog">
       <div className="container">
@@ -50,29 +24,42 @@ export function LatestBlog() {
         </Reveal>
 
         <div className="blog-grid">
-          {POSTS.map((post, index) => (
-            <Reveal
-              as="article"
-              className="blog-card chamfer-tl-md"
-              delay={index * 100}
-              key={post.title}
-            >
-              <Link href={post.href} className="blog-thumb">
-                <Img src={post.image} alt={post.imageAlt} sizes={SIZES.third} />
-              </Link>
-              <div className="blog-body">
-                <Link href={post.href} className="blog-category">
-                  {post.category}
+          {featured.map((post, index) => {
+            const href = `${ROUTES.blogs}/${post.slug}`;
+            return (
+              <Reveal
+                as="article"
+                className="blog-card chamfer-tl-md"
+                delay={index * 100}
+                key={post.slug}
+              >
+                <Link href={href} className="blog-thumb">
+                  <Img src={post.image} alt={post.imageAlt} sizes={SIZES.third} />
                 </Link>
-                <h3 className="blog-title">
-                  <Link href={post.href}>{post.title}</Link>
-                </h3>
-                <time className="blog-date" dateTime={post.date}>
-                  {post.dateLabel}
-                </time>
-              </div>
-            </Reveal>
-          ))}
+                <div className="blog-body">
+                  <Link href={href} className="blog-category">
+                    {post.category}
+                  </Link>
+                  <h3 className="blog-title">
+                    <Link href={href}>{post.title}</Link>
+                  </h3>
+                  <time className="blog-date" dateTime={post.date}>
+                    {post.dateLabel}
+                  </time>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        <div className="products-view-all">
+          <Link
+            href={ROUTES.blogs}
+            className="btn btn-primary btn-body btn-view-products"
+          >
+            <span>VIEW ALL BLOGS</span>
+            <ArrowRightIcon width={16} height={16} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>
