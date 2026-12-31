@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { BreadcrumbBanner } from "@/components/common/BreadcrumbBanner";
 import { VideoModalProvider } from "@/components/common/VideoModal";
 import { BackToTop } from "@/components/footer/BackToTop";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { CategoryView } from "@/components/sections/inner/CategoryView";
-import { PageHero } from "@/components/sections/PageHero";
+import { getBreadcrumbBanner } from "@/data/breadcrumb-config";
 import { ROUTES } from "@/lib/navigation";
 import { PRODUCT_CATEGORIES, getCategoryBySlug } from "@/lib/products-data";
 
@@ -43,10 +44,11 @@ export default async function GalvanizedCategoryPage({
       <Header />
 
       <main>
-        <PageHero
+        <BreadcrumbBanner
+          section="products"
           title={category.name}
           subtitle={category.intro}
-          backgroundImage={category.bannerImage}
+          backgroundImage={getBreadcrumbBanner("products").backgroundImage}
           breadcrumbs={[
             { label: "Products", href: ROUTES.products },
             { label: "Galvanized Product", href: ROUTES.galvanizedProducts },

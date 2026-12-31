@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { BreadcrumbBanner } from "@/components/common/BreadcrumbBanner";
 import { Reveal } from "@/components/common/Reveal";
 import { VideoModalProvider } from "@/components/common/VideoModal";
 import { BackToTop } from "@/components/footer/BackToTop";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
-import { PageHero } from "@/components/sections/PageHero";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { Img } from "@/components/ui/Img";
+import { getBreadcrumbBanner } from "@/data/breadcrumb-config";
 import { APPLICATION_SOLUTIONS } from "@/lib/applications-data";
 import { PARCO_INDUSTRIES } from "@/lib/content";
 import { SIZES } from "@/lib/image-sizes";
@@ -27,9 +28,12 @@ export default function ApplicationRangePage() {
       <Header />
 
       <main>
-        <PageHero
-          title="Application Range"
-          subtitle="Sector-engineered hot-dip galvanized structural systems, cable management pathways, earthing grids, and safety assemblies tailored for critical infrastructure."
+        <BreadcrumbBanner
+          section="applications"
+          title={getBreadcrumbBanner("applications").title}
+          subtitle={getBreadcrumbBanner("applications").subtitle}
+          backgroundImage={getBreadcrumbBanner("applications").backgroundImage}
+          breadcrumbs={[{ label: "Application Range" }]}
         />
 
         {/* Core Featured Applications: Data Centers & Warehouses */}

@@ -6,7 +6,8 @@ import { BackToTop } from "@/components/footer/BackToTop";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { BlogDetailView } from "@/components/sections/inner/BlogDetailView";
-import { PageHero } from "@/components/sections/PageHero";
+import { BreadcrumbBanner } from "@/components/common/BreadcrumbBanner";
+import { getBreadcrumbBanner } from "@/data/breadcrumb-config";
 import { BLOG_POSTS, getBlogBySlug } from "@/lib/blogs-data";
 import { SITE } from "@/lib/content";
 import { ROUTES } from "@/lib/navigation";
@@ -60,10 +61,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <Header />
 
       <main>
-        <PageHero
+        <BreadcrumbBanner
+          section="blogs"
           title={post.title}
           subtitle={`${post.category} • Published ${post.dateLabel}`}
-          backgroundImage={post.image}
+          backgroundImage={getBreadcrumbBanner("blogs").backgroundImage}
           breadcrumbs={[
             { label: "Blogs", href: ROUTES.blogs },
             { label: post.title },

@@ -6,7 +6,8 @@ import { VideoModalProvider } from "@/components/common/VideoModal";
 import { BackToTop } from "@/components/footer/BackToTop";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
-import { PageHero } from "@/components/sections/PageHero";
+import { BreadcrumbBanner } from "@/components/common/BreadcrumbBanner";
+import { getBreadcrumbBanner } from "@/data/breadcrumb-config";
 import { PartnersCarousel } from "@/components/sections/PartnersCarousel";
 import { FounderSpotlight } from "@/components/sections/team/FounderSpotlight";
 import { TeamGrid } from "@/components/sections/TeamGrid";
@@ -27,7 +28,16 @@ export default function TeamPage() {
       <Header />
 
       <main>
-        <PageHero title="Our Team" />
+        <BreadcrumbBanner
+          section="about"
+          title="Our Team"
+          subtitle={getBreadcrumbBanner("about").subtitle}
+          backgroundImage={getBreadcrumbBanner("about").backgroundImage}
+          breadcrumbs={[
+            { label: "About Us", href: ROUTES.about },
+            { label: "Our Team" },
+          ]}
+        />
         <FounderSpotlight />
 
         <section className="team-section" id="team">

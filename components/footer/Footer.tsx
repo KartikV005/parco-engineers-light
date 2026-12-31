@@ -84,6 +84,10 @@ export function Footer({
               <div className="footer-meta-label">Plant &amp; Stockyard:</div>
               <p className="footer-meta-value">{SITE.plantAddress}</p>
             </div>
+            <div className="footer-meta-group">
+              <div className="footer-meta-label">Galvanizing &amp; Unit:</div>
+              <p className="footer-meta-value">{SITE.galvanizingUnit}</p>
+            </div>
 
             <div className="footer-meta-group">
               <div className="footer-meta-label">Contact:</div>

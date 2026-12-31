@@ -7,7 +7,8 @@ import { Header } from "@/components/header/Header";
 import { CareersIntro } from "@/components/sections/careers/CareersIntro";
 import { OpenPositions } from "@/components/sections/careers/OpenPositions";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
-import { PageHero } from "@/components/sections/PageHero";
+import { BreadcrumbBanner } from "@/components/common/BreadcrumbBanner";
+import { getBreadcrumbBanner } from "@/data/breadcrumb-config";
 import { PartnersCarousel } from "@/components/sections/PartnersCarousel";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FAQS } from "@/lib/content";
@@ -24,7 +25,16 @@ export default function CareersPage() {
       <Header />
 
       <main>
-        <PageHero title="Careers" />
+        <BreadcrumbBanner
+          section="about"
+          title="Careers"
+          subtitle={getBreadcrumbBanner("about").subtitle}
+          backgroundImage={getBreadcrumbBanner("about").backgroundImage}
+          breadcrumbs={[
+            { label: "About Us", href: "/about-us" },
+            { label: "Careers" },
+          ]}
+        />
         <CareersIntro />
         <PartnersCarousel />
         <OpenPositions />

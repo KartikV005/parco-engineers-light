@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 
+import { BreadcrumbBanner } from "@/components/common/BreadcrumbBanner";
 import { Reveal } from "@/components/common/Reveal";
 import { BackToTop } from "@/components/footer/BackToTop";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
-import { PageHero } from "@/components/sections/PageHero";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/icons";
 import { Img } from "@/components/ui/Img";
+import { getBreadcrumbBanner } from "@/data/breadcrumb-config";
 import { FAQS, SITE } from "@/lib/content";
 import { SIZES } from "@/lib/image-sizes";
 
@@ -68,28 +69,38 @@ export default function ContactUsPage() {
       <Header />
 
       <main>
-        <PageHero title="Contact Us" />
+        <BreadcrumbBanner
+          section="contact"
+          title={getBreadcrumbBanner("contact").title}
+          subtitle={getBreadcrumbBanner("contact").subtitle}
+          backgroundImage={getBreadcrumbBanner("contact").backgroundImage}
+          breadcrumbs={[{ label: "Contact Us" }]}
+        />
 
-        {/* GET IN TOUCH + FORM (DEEP NAVY ENGINEERING SECTION) */}
-        <section className="contact-main-section navy-grid-bg" id="contact-form">
+        {/* GET IN TOUCH + FORM (LIGHT ENGINEERING BAND) */}
+        <section className="contact-main-section dot-grid-bg" id="contact-form">
           <div className="container contact-main-grid">
             <div className="contact-left">
               <Reveal variant="left" className="contact-intro">
-                <Eyebrow light>Get In Touch</Eyebrow>
-                <h2 className="section-heading section-heading-light">
+                <Eyebrow>Get In Touch</Eyebrow>
+                <h2 className="section-heading">
                   LET&apos;S BUILD SOMETHING STRONGER.
                 </h2>
-                <p className="body-copy body-copy-light">
+                <p className="body-copy">
                   Have a project requirement or looking for reliable galvanized steel
                   solutions? Connect with our team.
                 </p>
-                <p className="body-copy body-copy-light">
-                  <strong>Head Office:</strong> {SITE.headOffice}
-                  <br />
-                  <strong>Manufacturing Unit &amp; Stockyard:</strong> {SITE.plantAddress}
-                  <br />
-                  <strong>Galvanizing Unit:</strong> {SITE.galvanizingUnit}
-                </p>
+                <div className="contact-address-box chamfer-tl-sm">
+                  <p className="body-copy">
+                    <strong>Head Office:</strong> {SITE.headOffice}
+                  </p>
+                  <p className="body-copy">
+                    <strong>Manufacturing Unit &amp; Stockyard:</strong> {SITE.plantAddress}
+                  </p>
+                  <p className="body-copy">
+                    <strong>Galvanizing Unit:</strong> {SITE.galvanizingUnit}
+                  </p>
+                </div>
               </Reveal>
 
               <Reveal delay={120} className="contact-photo chamfer-both-lg">

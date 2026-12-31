@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { BreadcrumbBanner } from "@/components/common/BreadcrumbBanner";
 import { Reveal } from "@/components/common/Reveal";
 import { VideoModalProvider } from "@/components/common/VideoModal";
 import { BackToTop } from "@/components/footer/BackToTop";
@@ -10,11 +11,11 @@ import { AboutWhoWeAre } from "@/components/sections/about/AboutWhoWeAre";
 import { KeyStats } from "@/components/sections/about/KeyStats";
 import { OurHistory } from "@/components/sections/about/OurHistory";
 import { Achievements } from "@/components/sections/Achievements";
-import { PageHero } from "@/components/sections/PageHero";
 import { PartnersCarousel } from "@/components/sections/PartnersCarousel";
 import { TeamGrid } from "@/components/sections/TeamGrid";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ArrowRightIcon, CheckBoldIcon } from "@/components/ui/icons";
+import { getBreadcrumbBanner } from "@/data/breadcrumb-config";
 import { LEADERSHIP_TEAM } from "@/lib/content";
 import { ROUTES } from "@/lib/navigation";
 
@@ -39,7 +40,13 @@ export default function AboutUsPage() {
       <Header />
 
       <main>
-        <PageHero title="About Us" />
+        <BreadcrumbBanner
+          section="about"
+          title={getBreadcrumbBanner("about").title}
+          subtitle={getBreadcrumbBanner("about").subtitle}
+          backgroundImage={getBreadcrumbBanner("about").backgroundImage}
+          breadcrumbs={[{ label: "About Us" }]}
+        />
         <AboutWhoWeAre />
         <KeyStats />
 

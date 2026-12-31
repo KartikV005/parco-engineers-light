@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { BreadcrumbBanner } from "@/components/common/BreadcrumbBanner";
 import { Reveal } from "@/components/common/Reveal";
 import { VideoModalProvider } from "@/components/common/VideoModal";
 import { BackToTop } from "@/components/footer/BackToTop";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
-import { PageHero } from "@/components/sections/PageHero";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { Img } from "@/components/ui/Img";
+import { getBreadcrumbBanner } from "@/data/breadcrumb-config";
 import { SIZES } from "@/lib/image-sizes";
 import { MAIN_PRODUCT_CATEGORIES } from "@/lib/products-data";
 
@@ -25,9 +26,12 @@ export default function ProductsPage() {
       <Header />
 
       <main>
-        <PageHero
-          title="Our Products"
-          subtitle="Hot-dip galvanized steel sections, modular SITEGUARD barricades, and FARMGUARD perimeter fencing engineered to international standards."
+        <BreadcrumbBanner
+          section="products"
+          title={getBreadcrumbBanner("products").title}
+          subtitle={getBreadcrumbBanner("products").subtitle}
+          backgroundImage={getBreadcrumbBanner("products").backgroundImage}
+          breadcrumbs={[{ label: "Products" }]}
         />
 
         <section className="inner-section inner-section--alt" id="products-catalog">

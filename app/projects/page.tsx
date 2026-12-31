@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { BreadcrumbBanner } from "@/components/common/BreadcrumbBanner";
 import { Reveal } from "@/components/common/Reveal";
 import { VideoModalProvider } from "@/components/common/VideoModal";
 import { BackToTop } from "@/components/footer/BackToTop";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { ProjectsFilterGrid } from "@/components/sections/inner/ProjectsFilterGrid";
-import { PageHero } from "@/components/sections/PageHero";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ArrowRightIcon } from "@/components/ui/icons";
+import { getBreadcrumbBanner } from "@/data/breadcrumb-config";
 import { ROUTES } from "@/lib/navigation";
 import { PORTFOLIO_PROJECTS } from "@/lib/projects-data";
 
@@ -27,9 +28,12 @@ export default function ProjectsPage() {
       <Header />
 
       <main>
-        <PageHero
-          title="Our Projects"
-          subtitle="Verified infrastructure, energy, metro rail, real estate, and industrial projects supported by PARCO Engineers' hot-dip galvanized steel supplies."
+        <BreadcrumbBanner
+          section="projects"
+          title={getBreadcrumbBanner("projects").title}
+          subtitle={getBreadcrumbBanner("projects").subtitle}
+          backgroundImage={getBreadcrumbBanner("projects").backgroundImage}
+          breadcrumbs={[{ label: "Projects" }]}
         />
 
         <section className="projects-page-section" id="projects">

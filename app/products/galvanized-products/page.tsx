@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { BreadcrumbBanner } from "@/components/common/BreadcrumbBanner";
 import { Reveal } from "@/components/common/Reveal";
 import { VideoModalProvider } from "@/components/common/VideoModal";
 import { BackToTop } from "@/components/footer/BackToTop";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
-import { PageHero } from "@/components/sections/PageHero";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { Img } from "@/components/ui/Img";
+import { getBreadcrumbBanner } from "@/data/breadcrumb-config";
 import { SIZES } from "@/lib/image-sizes";
 import { ROUTES } from "@/lib/navigation";
 import {
@@ -30,9 +31,11 @@ export default function GalvanizedProductsPage() {
       <Header />
 
       <main>
-        <PageHero
+        <BreadcrumbBanner
+          section="products"
           title="Galvanized Product"
           subtitle="Hot-dip galvanized iron and steel solutions conforming to ASTM A123, BS EN ISO 1461, and IS 2629/2633/4759/6745 with minimum 86 microns zinc coating."
+          backgroundImage={getBreadcrumbBanner("products").backgroundImage}
           breadcrumbs={[
             { label: "Products", href: ROUTES.products },
             { label: "Galvanized Product" },

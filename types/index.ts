@@ -235,3 +235,20 @@ export interface TestimonialItem {
   initials: string;
   isPlaceholder?: boolean;
 }
+
+export type BreadcrumbSectionKey =
+  | "about"
+  | "products"
+  | "applications"
+  | "projects"
+  | "blogs"
+  | "contact";
+
+export interface BreadcrumbBannerConfig {
+  key: BreadcrumbSectionKey;
+  title: string;
+  subtitle: string;
+  backgroundImage: string;
+  alt: string;
+  imagePosition?: string;
+}

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { BreadcrumbBanner } from "@/components/common/BreadcrumbBanner";
 import { VideoModalProvider } from "@/components/common/VideoModal";
 import { BackToTop } from "@/components/footer/BackToTop";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { ApplicationDetailView } from "@/components/sections/inner/ApplicationDetailView";
-import { PageHero } from "@/components/sections/PageHero";
+import { getBreadcrumbBanner } from "@/data/breadcrumb-config";
 import { getApplicationBySlug } from "@/lib/applications-data";
 import { ROUTES } from "@/lib/navigation";
 
@@ -25,10 +26,11 @@ export default function WarehouseInfrastructureSolutionsPage() {
       <Header />
 
       <main>
-        <PageHero
+        <BreadcrumbBanner
+          section="applications"
           title={solution.name}
           subtitle={solution.intro}
-          backgroundImage={solution.heroImage}
+          backgroundImage={getBreadcrumbBanner("applications").backgroundImage}
           breadcrumbs={[
             { label: "Application Range", href: ROUTES.applicationRange },
             { label: "Warehouse Infrastructure Solutions" },

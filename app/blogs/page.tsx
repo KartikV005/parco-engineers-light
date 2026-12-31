@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 
+import { BreadcrumbBanner } from "@/components/common/BreadcrumbBanner";
 import { Reveal } from "@/components/common/Reveal";
 import { VideoModalProvider } from "@/components/common/VideoModal";
 import { BackToTop } from "@/components/footer/BackToTop";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { BlogListingView } from "@/components/sections/inner/BlogListingView";
-import { PageHero } from "@/components/sections/PageHero";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { getBreadcrumbBanner } from "@/data/breadcrumb-config";
 
 export const metadata: Metadata = {
   title: "Blogs & Technical Insights",
@@ -21,9 +22,12 @@ export default function BlogsPage() {
       <Header />
 
       <main>
-        <PageHero
-          title="Blogs & Technical Insights"
-          subtitle="Published engineering insights on hot-dip galvanization standards, coastal corrosion protection, earthing, solar mounting structures, and industrial safety."
+        <BreadcrumbBanner
+          section="blogs"
+          title={getBreadcrumbBanner("blogs").title}
+          subtitle={getBreadcrumbBanner("blogs").subtitle}
+          backgroundImage={getBreadcrumbBanner("blogs").backgroundImage}
+          breadcrumbs={[{ label: "Blogs" }]}
         />
 
         <section className="inner-section inner-section--alt">

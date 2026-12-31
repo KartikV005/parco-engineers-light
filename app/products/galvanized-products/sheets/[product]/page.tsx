@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { BreadcrumbBanner } from "@/components/common/BreadcrumbBanner";
 import { VideoModalProvider } from "@/components/common/VideoModal";
 import { BackToTop } from "@/components/footer/BackToTop";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { ProductDetailView } from "@/components/sections/inner/ProductDetailView";
-import { PageHero } from "@/components/sections/PageHero";
+import { getBreadcrumbBanner } from "@/data/breadcrumb-config";
 import { SITE } from "@/lib/content";
 import { ROUTES } from "@/lib/navigation";
 import { SHEET_PRODUCTS, getProductBySlug } from "@/lib/products-data";
@@ -68,9 +69,11 @@ export default async function SheetProductDetailPage({
       <Header />
 
       <main>
-        <PageHero
+        <BreadcrumbBanner
+          section="products"
           title={product.name}
           subtitle={product.intro}
+          backgroundImage={getBreadcrumbBanner("products").backgroundImage}
           breadcrumbs={[
             { label: "Products", href: ROUTES.products },
             { label: "Galvanized Product", href: ROUTES.galvanizedProducts },

@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 
 const SLIDES = [
-  "/assets/parco/about-facility.jpg",
-  "/assets/parco/airport-infra.webp",
-  "/assets/parco/galvanization-process.jpg",
+  "/assets/parco/banner.png",
+  "/assets/parco/banner-2.png",
+  "/assets/parco/banner-3.png",
 ] as const;
 
 const SLIDE_INTERVAL_MS = 5200;

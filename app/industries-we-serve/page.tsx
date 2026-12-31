@@ -6,7 +6,8 @@ import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { IndustriesHero } from "@/components/sections/industries/IndustriesHero";
 import { Sustainability } from "@/components/sections/industries/Sustainability";
-import { PageHero } from "@/components/sections/PageHero";
+import { BreadcrumbBanner } from "@/components/common/BreadcrumbBanner";
+import { getBreadcrumbBanner } from "@/data/breadcrumb-config";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { ROUTES } from "@/lib/navigation";
 
@@ -22,7 +23,16 @@ export default function IndustriesWeServePage() {
       <Header />
 
       <main>
-        <PageHero title="Industries We Serve" />
+        <BreadcrumbBanner
+          section="applications"
+          title="Industries We Serve"
+          subtitle={getBreadcrumbBanner("applications").subtitle}
+          backgroundImage={getBreadcrumbBanner("applications").backgroundImage}
+          breadcrumbs={[
+            { label: "Application Range", href: ROUTES.applicationRange },
+            { label: "Industries We Serve" },
+          ]}
+        />
         <IndustriesHero />
         <Sustainability />
         <Testimonials

@@ -643,33 +643,40 @@
 }
 
 /* ---------------------------------------------------------
-   CONTACT US PAGE (DEEP NAVY BAND + ENGINEERING PATTERN)
+   CONTACT US PAGE (CRISP LIGHT ENGINEERING BAND)
    --------------------------------------------------------- */
 .contact-main-section {
   position: relative;
-  background-color: var(--color-navy-dark);
-  padding-top: 88px;
+  background-color: var(--color-bg-warm);
+  padding-top: 76px;
   padding-bottom: 72px;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .contact-backdrop {
   display: none;
 }
 
-.contact-main-section .eyebrow-light {
-  color: #FFFFFF;
+.contact-address-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 20px 22px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  box-shadow: 0 10px 26px rgba(7, 39, 91, 0.06);
 }
 
-.contact-main-section .section-heading-light {
-  color: #FFFFFF;
+.contact-address-box .body-copy {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--color-body-gray);
 }
 
-.contact-main-section .body-copy-light {
-  color: rgba(227, 236, 249, 0.9);
-}
-
-.contact-main-section .body-copy-light strong {
-  color: #FFFFFF;
+.contact-address-box strong {
+  color: var(--color-navy-dark);
 }
 
 .contact-main-grid {
@@ -694,9 +701,10 @@
 }
 
 .contact-photo {
-  height: 410px;
+  height: 360px;
   overflow: hidden;
   background-color: var(--color-bg-alt);
+  filter: drop-shadow(0 16px 32px rgba(7, 39, 91, 0.12));
 }
 
 .contact-photo img {
@@ -710,6 +718,7 @@
   isolation: isolate;
   background-color: var(--color-border);
   padding: 46px 44px;
+  filter: drop-shadow(0 20px 44px rgba(7, 39, 91, 0.12));
 }
 
 .contact-form-card::before {
@@ -871,8 +880,8 @@
 
 /* 3 Contact Cards */
 .contact-cards-section {
-  background-color: var(--color-bg-warm);
-  padding: 48px 0 64px;
+  background-color: var(--color-bg-page);
+  padding: 56px 0 40px;
 }
 
 .contact-cards-grid {
@@ -884,13 +893,13 @@
 .contact-info-card {
   position: relative;
   isolation: isolate;
-  background-color: rgba(255, 255, 255, 0.16);
-  color: #FFFFFF;
+  background-color: var(--color-border);
+  color: var(--color-navy-dark);
   padding: 26px 26px;
   display: flex;
   align-items: center;
   gap: 18px;
-  filter: drop-shadow(0 12px 24px rgba(7, 39, 91, 0.16));
+  filter: drop-shadow(0 12px 24px rgba(7, 39, 91, 0.08));
   transition: background-color 0.3s ease, transform 0.3s var(--ease-smooth);
 }
 
@@ -898,7 +907,7 @@
   content: "";
   position: absolute;
   inset: 1px;
-  background-color: var(--color-navy-mid);
+  background-color: #FFFFFF;
   clip-path: inherit;
   z-index: -1;
   pointer-events: none;
@@ -918,8 +927,9 @@
   width: 54px;
   height: 54px;
   flex-shrink: 0;
-  background-color: var(--color-accent);
-  color: #FFFFFF;
+  background-color: var(--color-accent-pale);
+  border: 1px solid rgba(232, 121, 56, 0.25);
+  color: var(--color-accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -935,7 +945,7 @@
   font-weight: 600;
   letter-spacing: 1.4px;
   text-transform: uppercase;
-  color: var(--color-accent-soft);
+  color: var(--color-accent);
   margin-bottom: 4px;
 }
 
@@ -944,18 +954,18 @@
   font-size: clamp(20px, 1.7vw, 24px);
   font-weight: 700;
   line-height: 1.25;
-  color: #FFFFFF;
+  color: var(--color-navy-dark);
   overflow-wrap: anywhere;
 }
 
 .contact-card-value a {
   display: block;
-  color: #FFFFFF;
+  color: var(--color-navy-dark);
   transition: color 0.2s ease;
 }
 
 .contact-card-value a:hover {
-  color: var(--color-accent-soft);
+  color: var(--color-accent);
 }
 
 /* Grayscale Google Map */
