@@ -6,6 +6,7 @@ import {
   ALL_CATALOGUE_PRODUCTS,
   PRODUCT_CATEGORIES,
 } from "@/lib/products-data";
+import { PROJECTS_DATA } from "@/data/projects";
 
 export const dynamic = "force-static";
 
@@ -43,10 +44,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogRoutes = BLOG_POSTS.map((post) => `/blogs/${post.slug}`);
 
+  const projectRoutes = PROJECTS_DATA.map((proj) => proj.href);
+
   const allRoutes = [
     ...staticRoutes,
     ...categoryRoutes,
     ...productRoutes,
+    ...projectRoutes,
     ...blogRoutes,
   ];
 

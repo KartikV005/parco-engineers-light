@@ -343,6 +343,7 @@ export const PROJECTS: Project[] = [
   {
     code: "INFRA 01",
     city: "Navi Mumbai International Airport",
+    href: "/projects/navi-mumbai-airport",
     description:
       "Supplied hot-dip galvanized structural angles, channels, and precision base plates supporting key airport infrastructure works.",
     meta: [
@@ -356,6 +357,7 @@ export const PROJECTS: Project[] = [
   {
     code: "METRO 02",
     city: "Mumbai Metro",
+    href: "/projects/mumbai-metro",
     description:
       "Delivered galvanized metro frames, structural channels, and earthing strips engineered for long-term urban rail reliability.",
     meta: [
@@ -369,6 +371,7 @@ export const PROJECTS: Project[] = [
   {
     code: "PORT 03",
     city: "BMCT / JNPT",
+    href: "/projects/bmct-jnpt-phase-2",
     description:
       "Provided corrosion-resistant hot-dip galvanized steel and utility structures suited for demanding coastal port conditions.",
     meta: [
@@ -382,6 +385,7 @@ export const PROJECTS: Project[] = [
   {
     code: "ENERGY 04",
     city: "Ghatampur Thermal Power Plant",
+    href: "/projects/thermal-power-plant",
     description:
       "Supplied hot-dip galvanized industrial handrails and structural steel assemblies for heavy-duty power plant safety.",
     meta: [

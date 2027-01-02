@@ -29,6 +29,7 @@ export function ProjectsStack({
     <div className="projects-stack">
       {projects.map((project, index) => {
         const categoryLabel = project.meta[0]?.value;
+        const targetHref = project.href ?? linkHref;
 
         return (
           <Reveal
@@ -41,7 +42,7 @@ export function ProjectsStack({
             <div className="project-card-top">
               <span className="project-code">{project.code}</span>
               <Link
-                href={linkHref}
+                href={targetHref}
                 className="icon-btn-chamfer"
                 aria-label={`${linkVerb} ${project.city} project`}
               >
@@ -51,7 +52,9 @@ export function ProjectsStack({
             <div className="project-card-content">
               <div className="project-info">
                 <div>
-                  <h3 className="project-city">{project.city}</h3>
+                  <h3 className="project-city">
+                    <Link href={targetHref}>{project.city}</Link>
+                  </h3>
                   <p className="project-desc">{project.description}</p>
                 </div>
                 <dl className="project-meta">
@@ -63,13 +66,17 @@ export function ProjectsStack({
                   ))}
                 </dl>
               </div>
-              <div className={`project-media chamfer-${mediaChamfer}`}>
+              <Link
+                href={targetHref}
+                className={`project-media chamfer-${mediaChamfer}`}
+                aria-label={`View ${project.city} project details`}
+              >
                 <Img src={project.image} alt={project.imageAlt} sizes={SIZES.half} />
                 <div className="project-media-overlay" aria-hidden="true" />
                 {categoryLabel && (
                   <span className="project-media-badge">{categoryLabel}</span>
                 )}
-              </div>
+              </Link>
             </div>
           </Reveal>
         );

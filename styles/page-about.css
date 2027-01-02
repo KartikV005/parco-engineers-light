@@ -317,16 +317,34 @@
   background-color: #FFFFFF;
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-accent);
-  box-shadow: 0 8px 24px rgba(7, 39, 91, 0.08);
+  box-shadow: 0 12px 28px rgba(7, 39, 91, 0.1);
   color: var(--color-navy-dark);
-  padding: 40px 28px;
+  padding: 36px 28px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  gap: 32px;
+  gap: 24px;
   min-height: 290px;
+}
+
+.about-stats-box .who-stat-number {
+  color: var(--color-accent);
+}
+
+.about-stats-box .who-stat-number .stat-accent {
+  color: var(--color-navy-dark);
+}
+
+.about-stats-box .who-stat-label {
+  color: var(--color-body-gray);
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.about-stats-box .who-stat-item + .who-stat-item {
+  border-top-color: var(--color-border);
 }
 
 .about-photo-bottom {

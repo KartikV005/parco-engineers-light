@@ -157,6 +157,7 @@ export interface ProjectMetaRow {
 export interface Project {
   code: string;
   city: string;
+  href?: string;
   description: string;
   meta: ProjectMetaRow[];
   image: string;
@@ -251,4 +252,66 @@ export interface BreadcrumbBannerConfig {
   backgroundImage: string;
   alt: string;
   imagePosition?: string;
+}
+
+export type ProjectFilterCategory =
+  | "Infrastructure"
+  | "Energy"
+  | "Metro Rail"
+  | "Real Estate"
+  | "Healthcare";
+
+export interface ProjectStatistic {
+  value: string;
+  label: string;
+  detail?: string;
+}
+
+export interface ProjectGalleryImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface ProjectHighlightItem {
+  title: string;
+  description: string;
+}
+
+export interface ProjectDetailItem {
+  id: string;
+  code: string;
+  title: string;
+  slug: string;
+  href: string;
+  category: ProjectFilterCategory;
+  categoryLabel: string;
+  location: string;
+  shortDescription: string;
+  overview: string[];
+  parcoContribution: {
+    headline: string;
+    summary: string;
+    scopePoints: string[];
+    corrosionProtection: string;
+    contractorLabel?: string;
+    contractorValue?: string;
+  };
+  productsSupplied: Array<{
+    productSlug: string;
+    displayName: string;
+    note: string;
+  }>;
+  projectStatistics: ProjectStatistic[];
+  highlights: ProjectHighlightItem[];
+  cardImage: string;
+  cardImageAlt: string;
+  mainImage: string;
+  mainImageAlt: string;
+  gallery: ProjectGalleryImage[];
+  contractor?: string;
+  referenceUrl: string;
+  relatedProjects: string[];
+  seoTitle: string;
+  seoDescription: string;
 }

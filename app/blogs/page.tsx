@@ -30,7 +30,7 @@ export default function BlogsPage() {
           breadcrumbs={[{ label: "Blogs" }]}
         />
 
-        <section className="inner-section inner-section--alt">
+        <section className="inner-section inner-section--alt" id="blog-articles">
           <div className="container">
             <Reveal className="section-header-center">
               <Eyebrow centered>Knowledge Hub</Eyebrow>

@@ -6,6 +6,9 @@ import {
   FacebookBrandIcon,
   InstagramBrandIcon,
   LinkedInBrandIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
   YouTubeBrandIcon,
 } from "@/components/ui/icons";
 import { Img } from "@/components/ui/Img";
@@ -29,9 +32,6 @@ const SOCIAL_LINKS = [
 
 export function Footer({
   learnMoreHref = ROUTES.about,
-  testimonialsHref = `${ROUTES.home}#testimonials`,
-  solutionsHref = `${ROUTES.capabilities}#capabilities-list`,
-  faqHref = `${ROUTES.contact}#faq`,
 }: FooterProps) {
   return (
     <footer className="site-footer charcoal-grid-bg" id="footer">
@@ -64,8 +64,9 @@ export function Footer({
 
         <hr className="footer-divider" />
 
-        {/* Main Footer Columns */}
+        {/* Main 5-Column Footer */}
         <div className="footer-columns">
+          {/* Col 1: Brand Logo + Intro + Follow Us On */}
           <div className="footer-brand-col">
             <Link
               href={ROUTES.home}
@@ -75,33 +76,32 @@ export function Footer({
               <Img src={SITE.logoLight} alt={SITE.logoAlt} width={199} height={46} />
             </Link>
 
-            <div className="footer-meta-group">
-              <div className="footer-meta-label">Head Office:</div>
-              <p className="footer-meta-value">{SITE.headOffice}</p>
-            </div>
+            <p className="footer-brand-desc">
+              Established in 1999, PARCO Engineers (Mumbai) Pvt. Ltd. manufactures
+              and supplies hot-dip galvanized steel products, SolSun solar
+              structures, and engineered infrastructure materials.
+            </p>
 
-            <div className="footer-meta-group">
-              <div className="footer-meta-label">Plant &amp; Stockyard:</div>
-              <p className="footer-meta-value">{SITE.plantAddress}</p>
-            </div>
-            <div className="footer-meta-group">
-              <div className="footer-meta-label">Galvanizing &amp; Unit:</div>
-              <p className="footer-meta-value">{SITE.galvanizingUnit}</p>
-            </div>
-
-            <div className="footer-meta-group">
-              <div className="footer-meta-label">Contact:</div>
-              <p className="footer-meta-value">
-                <a href={SITE.phoneHref}>{SITE.phone}</a> /{" "}
-                <a href={SITE.phoneSecondaryHref}>{SITE.phoneSecondary}</a>
-                <br />
-                <a href={SITE.emailHref}>{SITE.email}</a> &middot;{" "}
-                <a href={SITE.emailSalesHref}>{SITE.emailSales}</a>
-              </p>
+            <div className="footer-follow-block">
+              <h3 className="footer-col-title">Follow Us On</h3>
+              <div className="footer-social-row">
+                {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    key={label}
+                  >
+                    <Icon />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="footer-nav-col">
+          {/* Col 2: Quick Links (single-line labels) */}
+          <div className="footer-nav-col footer-nav-col--nowrap">
             <h3 className="footer-col-title">Quick Links</h3>
             <ul className="footer-links">
               <li>
@@ -122,81 +122,158 @@ export function Footer({
             </ul>
           </div>
 
-          <div className="footer-nav-col">
+          {/* Col 3: Products */}
+          <div className="footer-nav-col footer-nav-col--compact">
             <h3 className="footer-col-title">Products</h3>
             <ul className="footer-links">
               <li>
-                <Link href={ROUTES.galvanizedProducts}>Galvanized Product</Link>
+                <Link href={ROUTES.galvanizedProducts}>
+                  Galvanized
+                  <br />
+                  Product
+                </Link>
               </li>
               <li>
-                <Link href={ROUTES.structures}>Structures &amp; Channels</Link>
+                <Link href={ROUTES.structures}>
+                  Structures &amp;
+                  <br />
+                  Channels
+                </Link>
               </li>
               <li>
-                <Link href={ROUTES.cableTraySystem}>Cable Tray Systems</Link>
+                <Link href={ROUTES.cableTraySystem}>
+                  Cable Tray
+                  <br />
+                  Systems
+                </Link>
               </li>
               <li>
-                <Link href={ROUTES.gratings}>Industrial Gratings</Link>
+                <Link href={ROUTES.gratings}>
+                  Industrial
+                  <br />
+                  Gratings
+                </Link>
               </li>
               <li>
-                <Link href={ROUTES.siteBarricade}>
+                <Link
+                  href={ROUTES.siteBarricade}
+                  className="footer-link-inline"
+                >
                   SITEGUARD <span className="badge-new">Modular</span>
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="footer-nav-col">
+          {/* Col 4: Applications */}
+          <div className="footer-nav-col footer-nav-col--compact">
             <h3 className="footer-col-title">Applications</h3>
             <ul className="footer-links">
               <li>
-                <Link href={ROUTES.dataCenterSolutions}>Data Center Solutions</Link>
-              </li>
-              <li>
-                <Link href={ROUTES.warehouseSolutions}>Warehouse Solutions</Link>
-              </li>
-              <li>
-                <Link href={ROUTES.solarStructures}>Solar Structures</Link>
-              </li>
-              <li>
-                <Link href={ROUTES.galvanizedFencing}>Fencing Systems</Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="footer-nav-col">
-            <h3 className="footer-col-title">Support</h3>
-            <ul className="footer-links">
-              <li>
-                <Link href={ROUTES.contact}>Contact Us</Link>
-              </li>
-              <li>
-                <Link href={`${ROUTES.contact}#contact-form`}>
-                  Request A Quote
+                <Link href={ROUTES.dataCenterSolutions}>
+                  Data Center
+                  <br />
+                  Solutions
                 </Link>
               </li>
               <li>
-                <Link href={testimonialsHref}>Client Reviews</Link>
+                <Link href={ROUTES.warehouseSolutions}>
+                  Warehouse
+                  <br />
+                  Solutions
+                </Link>
               </li>
               <li>
-                <Link href={faqHref}>FAQs</Link>
+                <Link href={ROUTES.solarStructures}>
+                  Solar
+                  <br />
+                  Structures
+                </Link>
+              </li>
+              <li>
+                <Link href={ROUTES.galvanizedFencing}>
+                  Fencing
+                  <br />
+                  Systems
+                </Link>
               </li>
             </ul>
           </div>
 
-          <div className="footer-follow-block">
-            <h3 className="footer-col-title">Follow Us On</h3>
-            <div className="footer-social-row">
-              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  key={label}
-                >
-                  <Icon />
-                </a>
-              ))}
+          {/* Col 5: Contact Us */}
+          <div className="footer-contact-col">
+            <h3 className="footer-col-title">Contact Us</h3>
+
+            <div className="footer-contact-list">
+              <div className="footer-contact-item">
+                <span className="footer-contact-icon" aria-hidden="true">
+                  <MapPinIcon width={16} height={16} />
+                </span>
+                <div className="footer-contact-body">
+                  <div className="footer-meta-label">Head Office</div>
+                  <p className="footer-meta-value">
+                    <strong>{SITE.name}</strong>
+                    <br />
+                    401, Skyline Epitome, Near Jolly Gymkhana, Vidyavihar West,
+                    Mumbai &ndash; 400086, Maharashtra, India.
+                  </p>
+                </div>
+              </div>
+
+              <div className="footer-contact-item">
+                <span className="footer-contact-icon" aria-hidden="true">
+                  <MapPinIcon width={16} height={16} />
+                </span>
+                <div className="footer-contact-body">
+                  <div className="footer-meta-label">
+                    Manufacturing Unit &amp; Stockyard
+                  </div>
+                  <p className="footer-meta-value">
+                    Plot No. 1474, Road No. 16/2, Steel Market, Kalamboli, Navi
+                    Mumbai &ndash; 410218, Maharashtra, India.
+                  </p>
+                </div>
+              </div>
+
+              <div className="footer-contact-item">
+                <span className="footer-contact-icon" aria-hidden="true">
+                  <MapPinIcon width={16} height={16} />
+                </span>
+                <div className="footer-contact-body">
+                  <div className="footer-meta-label">Galvanizing Unit</div>
+                  <p className="footer-meta-value">
+                    <strong>Sigma Galvanizing Pvt. Ltd.</strong>
+                    <br />
+                    C-532, TTC MIDC Industrial Area, Navi Mumbai &ndash; 400705,
+                    Maharashtra, India.
+                  </p>
+                </div>
+              </div>
+
+              <div className="footer-contact-item footer-contact-item--inline">
+                <span className="footer-contact-icon" aria-hidden="true">
+                  <PhoneIcon width={16} height={16} />
+                </span>
+                <div className="footer-contact-body">
+                  <p className="footer-meta-value">
+                    <a href={SITE.phoneHref}>{SITE.phone}</a>
+                    <span className="footer-contact-sep"> / </span>
+                    <a href={SITE.phoneSecondaryHref}>{SITE.phoneSecondary}</a>
+                  </p>
+                </div>
+              </div>
+
+              <div className="footer-contact-item">
+                <span className="footer-contact-icon" aria-hidden="true">
+                  <MailIcon width={16} height={16} />
+                </span>
+                <div className="footer-contact-body">
+                  <p className="footer-meta-value footer-contact-emails">
+                    <a href={SITE.emailHref}>{SITE.email}</a>
+                    <a href={SITE.emailSalesHref}>{SITE.emailSales}</a>
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
